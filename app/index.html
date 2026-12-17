@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniOBD — Evrensel Araç Teşhis &amp; Kodlama</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --ink: #1d2330; --muted: #667085; --line: #e3e6eb;
+    --accent: #1f6feb; --ok: #1a7f37; --warn: #b54708; --bad: #c4320a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #111418; --card: #1a1f26; --ink: #e6e9ee; --muted: #98a2b3; --line: #2b323c; --accent: #4c8dff; }
+  }
+  :root[data-theme="dark"] { --bg: #111418; --card: #1a1f26; --ink: #e6e9ee; --muted: #98a2b3; --line: #2b323c; --accent: #4c8dff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 6px 0 0; }
+  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--ok); } .dot.busy { background: var(--warn); }
+  main { max-width: 1020px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  section h2 { font-size: 16px; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); border-color: var(--bad); }
+  button:disabled { opacity: .45; cursor: default; }
+  input, select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -4px 0 14px; flex-wrap: wrap; }
+  .tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 12px; color: var(--muted); }
+  .tabs button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .tile .l { color: var(--muted); font-size: 12px; }
+  .tile .v { font-size: 21px; font-variant-numeric: tabular-nums; }
+  .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+  .gcard { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; background: var(--bg); }
+  .gcard svg { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto; }
+  .gtrack { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; }
+  .gval { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset .22s ease, stroke .2s; }
+  .gnum { font: 700 24px/1 system-ui, sans-serif; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .gunit { font: 12px/1 system-ui, sans-serif; fill: var(--muted); }
+  .glabel { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.ok { background: #1a7f3722; color: var(--ok); }
+  .badge.bad { background: #c4320a22; color: var(--bad); }
+  .badge.na { background: var(--line); color: var(--muted); }
+  .msg { margin-top: 10px; font-size: 14px; }
+  .msg.bad { color: var(--bad); } .msg.ok { color: var(--ok); }
+  .pill { padding: 5px 10px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line); }
+  .pill.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pidlist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .pidlist label { font-size: 13px; display: flex; align-items: center; gap: 4px; }
+  canvas#oChart { width: 100%; height: 110px; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  pre#log { max-height: 260px; overflow: auto; font: 12px/1.4 ui-monospace, Consolas, monospace; background: var(--bg); padding: 10px; border-radius: 8px; margin: 0; white-space: pre-wrap; }
+  details summary { cursor: pointer; font-weight: 600; }
+  hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>UniOBD</h1>
+  <div class="row">
+    <button id="bUsb">USB kablo</button>
+    <button id="bBle">Bluetooth</button>
+    <button id="bSim">Simülatör</button>
+    <input id="simUrl" value="ws://127.0.0.1:35001" size="18" aria-label="Simülatör adresi">
+    <button id="bOff" disabled>Bağlantıyı kes</button>
+    <select id="vProfile" aria-label="Araç Profili" title="Araç Profili">
+      <option value="auto">Araç: Genel (Otomatik)</option>
+      <option value="geely_ck">Geely CK / MK (KWP + ABS)</option>
+      <option value="ford">Ford / Mazda (HS + MS-CAN)</option>
+      <option value="fiat">Fiat / Alfa / Jeep (B-CAN)</option>
+      <option value="vag_old">Eski VAG 1990–2004 (KW1281)</option>
+      <option value="vag_can">Yeni VAG / MQB (CAN UDS)</option>
+      <option value="renault">Renault / Dacia</option>
+      <option value="bmw">BMW (CAN / K-line)</option>
+    </select>
+    <button id="bTheme" title="Koyu / Açık Tema">Tema</button>
+  </div>
+  <div class="status"><span class="dot" id="dot"></span><span id="stat">Bağlı değil</span></div>
+</header>
+
+<main>
+  <section id="profileTip" class="hint" style="margin:0;padding:10px 14px" hidden></section>
+
+  <section>
+    <div class="tabs" role="tablist">
+      <button class="active" data-tab="dash">Gösterge Paneli</button>
+      <button data-tab="obd">OBD-II (Motor &amp; Sensörler)</button>
+      <button data-tab="kwp">KWP2000 ABS / Airbag</button>
+      <button data-tab="uds">CAN / UDS Modüller</button>
+      <button data-tab="vag">Eski VAG (KW1281)</button>
+    </div>
+
+    <!-- ============ TAB 0: DASHBOARD & PERFORMANS ============ -->
+    <div id="tab-dash">
+      <div class="row">
+        <label class="row"><input type="checkbox" id="dLive"> Canlı Gösterge</label>
+        <button id="pStart">0–100 Ölçer: Başlat</button>
+        <button id="dRec">Kayıt Başlat</button>
+        <button id="dCsv" disabled>CSV İndir (<span id="dRecCnt">0</span>)</button>
+      </div>
+      <div class="gauges">
+        <div class="gcard">
+          <svg viewBox="0 0 140 100">
+            <path class="gtrack" d="M 20 85 A 55 55 0 1 1 120 85"/>
+            <path id="gRpmArc" class="gval" d="M 20 85 A 55 55 0 1 1 120 85" stroke-dasharray="242" stroke-dashoffset="242"/>
+            <text id="gRpmTxt" class="gnum" x="70" y="64" text-anchor="middle">0</text>
+            <text class="gunit" x="70" y="80" text-anchor="middle">dev/dk</text>
+          </svg>
+          <div class="glabel">Motor Devri</div>
+        </div>
+        <div class="gcard">
+          <svg viewBox="0 0 140 100">
+            <path class="gtrack" d="M 20 85 A 55 55 0 1 1 120 85"/>
+            <path id="gSpdArc" class="gval" d="M 20 85 A 55 55 0 1 1 120 85" stroke-dasharray="242" stroke-dashoffset="242"/>
+            <text id="gSpdTxt" class="gnum" x="70" y="64" text-anchor="middle">0</text>
+            <text class="gunit" x="70" y="80" text-anchor="middle">km/s</text>
+          </svg>
+          <div class="glabel">Araç Hızı</div>
+        </div>
+        <div class="gcard">
+          <svg viewBox="0 0 140 100">
+            <path class="gtrack" d="M 20 85 A 55 55 0 1 1 120 85"/>
+            <path id="gCltArc" class="gval" d="M 20 85 A 55 55 0 1 1 120 85" stroke-dasharray="242" stroke-dashoffset="242"/>
+            <text id="gCltTxt" class="gnum" x="70" y="64" text-anchor="middle">–</text>
+            <text class="gunit" x="70" y="80" text-anchor="middle">°C</text>
+          </svg>
+          <div class="glabel">Motor Suyu</div>
+        </div>
+        <div class="gcard">
+          <svg viewBox="0 0 140 100">
+            <path class="gtrack" d="M 20 85 A 55 55 0 1 1 120 85"/>
+            <path id="gBatArc" class="gval" d="M 20 85 A 55 55 0 1 1 120 85" stroke-dasharray="242" stroke-dashoffset="242"/>
+            <text id="gBatTxt" class="gnum" x="70" y="64" text-anchor="middle">–</text>
+            <text class="gunit" x="70" y="80" text-anchor="middle">Volt</text>
+          </svg>
+          <div class="glabel">Akü Gerilimi</div>
+        </div>
+      </div>
+      <div class="kv" id="dStrip"></div>
+      <div class="msg" id="dMsg"></div>
+    </div>
+
+    <!-- ============ TAB 1: OBD-II ============ -->
+    <div id="tab-obd" hidden>
+      <div class="row">
+        <select id="oBus" aria-label="Hat seçimi">
+          <option value="ATSP0">Otomatik (tüm hatlar)</option>
+          <option value="STP33">HS-CAN 500k (Pin 6/14)</option>
+          <option value="STP53">MS-CAN 125k (Ford 3/11)</option>
+          <option value="STP63">FT-CAN 50k (Fiat 1/9)</option>
+          <option value="ATSP5">KWP2000 Fast (Pin 7)</option>
+          <option value="ATSP3">ISO 9141-2 (Pin 7)</option>
+        </select>
+        <button class="primary" id="oConnect">Araca bağlan</button>
+        <button id="oDtc">Arıza kodları (03/07/0A)</button>
+        <button class="danger" id="oClear">Arıza sil (04)</button>
+        <button id="oReady">Muayene Hazırlık</button>
+        <button id="oFreeze">Dondurulmuş Kare</button>
+        <button id="oVin">VIN</button>
+        <button id="oDiscover">PID Keşfet</button>
+        <button id="oReport">Rapor İndir</button>
+        <label class="row"><input type="checkbox" id="oLive"> Canlı veri</label>
+      </div>
+      <div id="oPidBox" class="pidlist" hidden></div>
+      <div class="msg" id="oMsg"></div>
+      <div class="kv" id="oTiles"></div>
+      <canvas id="oChart" width="900" height="110" hidden></canvas>
+      <table id="oTable" hidden><thead><tr><th>Kod</th><th>Tür</th><th>Açıklama</th></tr></thead><tbody></tbody></table>
+      <table id="oReadyTable" hidden><thead><tr><th>Monitör</th><th>Durum</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- ============ TAB 2: KWP2000 ABS / AIRBAG ============ -->
+    <div id="tab-kwp" hidden>
+      <div class="row">
+        <select id="kProfile" aria-label="KWP2000 Profil">
+          <option value="8128F1:5">Geely CK / MK — ABS (Bosch 8.0 / Delphi DBC, 81 28 F1)</option>
+          <option value="C128F1:5">Geely CK — ABS Alternatif (C1 28 F1)</option>
+          <option value="8129F1:5">ABS Alternatif Adres (81 29 F1)</option>
+          <option value="8120F1:5">ABS Alternatif Adres 2 (81 20 F1)</option>
+          <option value="8158F1:5">Geely CK — Airbag / SRS (81 58 F1)</option>
+          <option value="8110F1:5">Motor — Bosch M7.9.7 / M7.9.7.1 (81 10 F1)</option>
+          <option value="8111F1:5">Motor — Delphi MT20U / MT20U2 (81 11 F1)</option>
+          <option value="8128F1:4">ABS 5-Baud Init (81 28 F1, ATSP4)</option>
+        </select>
+        <input id="kHeader" value="8128F1" size="8" maxlength="6" aria-label="Özel KWP Başlık">
+        <select id="kProto" aria-label="KWP Protokol">
+          <option value="5">Fast Init (ATSP5)</option>
+          <option value="4">5-Baud (ATSP4)</option>
+        </select>
+        <button class="primary" id="kConnect">Bağlan</button>
+        <button id="kScan">Otomatik ABS Tara</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="kIdent" disabled>ECU Kimliği (1A)</button>
+        <button id="kDtc" disabled>Arıza Kodlarını Oku (18)</button>
+        <button class="danger" id="kClear" disabled>Arıza Kodlarını Sil (14)</button>
+        <label class="row">Canlı Veri ID (21 xx) <input id="kDid" value="01" size="3" maxlength="2"></label>
+        <button id="kLocalRead" disabled>Oku (21)</button>
+      </div>
+      <p class="hint">Geely CK'da normalde <strong>SW3 anahtarlarının hepsi OFF</strong> olmalı. ABS cevap vermezse Pin 8 (Anahtar 3) veya Pin 12 (Anahtar 4) açılıp tekrar denenebilir.</p>
+      <div class="msg" id="kMsg"></div>
+      <div id="kIdentOut" class="hint"></div>
+      <div class="kv" id="kTiles"></div>
+      <table id="kTable" hidden><thead><tr><th>Kod</th><th>Durum</th><th>Açıklama</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- ============ TAB 3: CAN / UDS MODÜLLER ============ -->
+    <div id="tab-uds" hidden>
+      <div class="row">
+        <select id="uBus" aria-label="CAN Hattı">
+          <option value="STP33">HS-CAN 500k (Pin 6/14)</option>
+          <option value="STP53">MS-CAN 125k (Ford Pin 3/11)</option>
+          <option value="STP63">FT-CAN 50k (Fiat Pin 1/9)</option>
+        </select>
+        <button class="primary" id="uScan">Modülleri Tara</button>
+        <label>TX ID <input id="uTx" value="7E0" size="8" maxlength="8"></label>
+        <label>RX ID <input id="uRx" value="7E8" size="8" maxlength="8"></label>
+        <label>CEA <input id="uCea" placeholder="opsiyonel" size="5" maxlength="2"></label>
+      </div>
+      <div id="uList" class="row" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="uDtc">Arıza Oku (19 02)</button>
+        <button class="danger" id="uClear">Arıza Sil (14)</button>
+        <button id="uExt">Ext. Oturum (10 03)</button>
+        <button class="qdid" data-did="F190">VIN (F190)</button>
+        <button class="qdid" data-did="F187">Parça No (F187)</button>
+        <button class="qdid" data-did="F189">Yazılım (F189)</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>DID <input id="uDid" value="F190" size="5" maxlength="4"></label>
+        <button id="uReadDid">DID Oku (22)</button>
+        <label>Veri (Hex) <input id="uWriteHex" placeholder="örn. 0102" size="14"></label>
+        <button id="uWriteDid" class="danger">DID Yaz (2E)</button>
+      </div>
+      <p class="hint">Modern CAN araçlarda (Ford, Fiat, VW/Audi, Renault, BMW) tüm modülleri tarar. Yazma (2E) öncesi mevcut değeri okuyup yedekleyin.</p>
+      <div class="msg" id="uMsg"></div>
+      <table id="uTable" hidden><thead><tr><th>Kod</th><th>Durum</th><th>Açıklama</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- ============ TAB 4: ESKİ VAG (KW1281) ============ -->
+    <div id="tab-vag" hidden>
+      <div class="row">
+        <select id="vAddr" aria-label="Modül">
+          <option value="01">01 Motor</option>
+          <option value="02">02 Otomatik şanzıman</option>
+          <option value="03">03 ABS</option>
+          <option value="08">08 Klima</option>
+          <option value="15">15 Airbag</option>
+          <option value="17">17 Gösterge paneli</option>
+          <option value="25">25 İmmobilizer</option>
+          <option value="35">35 Merkezi kilit</option>
+          <option value="46">46 Konfor modülü</option>
+          <option value="56">56 Radyo</option>
+        </select>
+        <button class="primary" id="vConnect">Modüle bağlan</button>
+        <button id="vDtc" disabled>Arıza kodlarını oku</button>
+        <button class="danger" id="vClear" disabled>Arıza kodlarını sil</button>
+        <button id="vEnd" disabled>Modülü kapat</button>
+      </div>
+      <p class="hint">VW, Audi, Seat, Skoda — KW1281 protokolü (K-line). Bağlanma 2–8 saniye sürebilir.</p>
+      <div class="msg" id="vMsg"></div>
+      <div id="vIdent" class="hint"></div>
+      <table id="vTable" hidden><thead><tr><th>Kod</th><th>Karşılık</th><th>Durum</th></tr></thead><tbody></tbody></table>
+      <div class="row" style="margin-top:14px">
+        <label>Ölçüm grubu <input id="vGroup" type="number" min="0" max="255" value="1" style="width:80px"></label>
+        <button id="vGrp" disabled>Oku</button>
+        <label class="row"><input type="checkbox" id="vGrpLive" disabled> Sürekli</label>
+      </div>
+      <div class="kv" id="vTiles"></div>
+      <p class="hint">Ölçüm değerleri modülün bildirdiği formülle hesaplanır; tanınmayan formüller ham gösterilir.</p>
+      <hr class="sep">
+      <h3 style="margin:0 0 8px;font-size:15px">Kodlama &amp; Adaptasyon (Gizli Özellik)</h3>
+      <div class="row" style="margin-bottom:10px">
+        <select id="vPreset" aria-label="Hızlı şablon">
+          <option value="">Hızlı şablon seç (otomatik çalıştırmaz)…</option>
+          <option value="login:12233">01 Motor (TDI): Login PIN 12233</option>
+          <option value="adp:03:0001">46 Konfor: Oto kilit (15 km/s, Kanal 3 = 1)</option>
+          <option value="adp:04:0001">46 Konfor: Kontak çıkınca kilit aç (Kanal 4 = 1)</option>
+          <option value="adp:06:0001">46 Konfor: Kilit açınca korna/sinyal (Kanal 6 = 1)</option>
+          <option value="adp:02:0000">17 Gösterge: Servis uyarısı sıfırla (Kanal 2 = 0)</option>
+          <option value="adp:04:0002">17 Gösterge: Dil = İngilizce (Kanal 4 = 2)</option>
+        </select>
+        <label>WSC <input id="vWsc" type="number" min="0" max="65535" value="01234" style="width:76px"></label>
+      </div>
+      <div class="row">
+        <label>Login PIN <input id="vLoginPin" type="number" min="0" max="65535" placeholder="12233" style="width:90px"></label>
+        <button id="vLoginBtn" disabled>Giriş (VWL)</button>
+        <label>Soft Coding <input id="vCoding" type="number" min="0" max="32767" placeholder="00042" style="width:90px"></label>
+        <button id="vRecodeBtn" class="danger" disabled>Kodla (VWR)</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>Kanal <input id="vAdpCh" type="number" min="0" max="255" value="1" style="width:70px"></label>
+        <label>Değer <input id="vAdpVal" type="number" min="0" max="65535" value="0" style="width:90px"></label>
+        <button id="vAdpRead" disabled>Oku</button>
+        <button id="vAdpTest" disabled>Test</button>
+        <button id="vAdpSave" class="danger" disabled>Kaydet</button>
+      </div>
+      <p class="hint">Dikkat: Yanlış kodlama veya adaptasyon değeri modülü kilitleyebilir. Değişiklik öncesi mevcut değeri okuyup not alın.</p>
+    </div>
+  </section>
+
+  <section>
+    <details open>
+      <summary>Terminal &amp; Kayıt (AT / STN / OBD / KWP / UDS / VW komutları)</summary>
+      <div class="row" style="margin:10px 0 8px">
+        <input id="termIn" placeholder="Komut yaz (örn. ATI, STI, ATRV, 0100, STP53, ATFI)" style="flex:1;min-width:200px" aria-label="Ham komut">
+        <button class="primary" id="termSend">Gönder</button>
+        <button id="termClear">Temizle</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="qcmd" data-cmd="ATI">ATI</button>
+        <button class="qcmd" data-cmd="STI">STI</button>
+        <button class="qcmd" data-cmd="ATRV">ATRV</button>
+        <button class="qcmd" data-cmd="ATDP">ATDP</button>
+        <button class="qcmd" data-cmd="0100">0100</button>
+      </div>
+      <pre id="log"></pre>
+    </details>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Theme & Vehicle Profiles ---------- */
+
+const savedTheme = localStorage.getItem("uniobd_theme");
+if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+$("bTheme").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("uniobd_theme", next);
+};
+
+const PROFILES = {
+  auto: { bus: "ATSP0", tip: "" },
+  geely_ck: { bus: "ATSP5", kwp: "8128F1:5", tab: "kwp", tip: "Geely CK/MK: SW3 anahtarları OFF olmalı. Motor OBD-II'de (ATSP5), ABS ise 'KWP2000 ABS' sekmesinde (81 28 F1; cevap yoksa Pin 8/12 açın)." },
+  ford: { bus: "STP33", ubus: "STP53", tab: "uds", tip: "Ford / Mazda: SW3 #2 kesinlikle OFF olmalı! HS-CAN (500k) ve MS-CAN (125k) arasında yazılımdan otomatik geçilir." },
+  fiat: { bus: "STP33", ubus: "STP63", tab: "uds", tip: "Fiat / Alfa / Jeep: B-CAN (50k) için SW4 NORMAL konumunda başla; bağlanmazsa TERS tarafına al. Eski modellerde SW3 ile Pin 1/3/8/12 seçilebilir." },
+  vag_old: { bus: "ATSP3", tab: "vag", tip: "Eski VAG (1990–2004): SW3 hepsi OFF. 'Eski VAG (KW1281)' sekmesinden 01 Motor, 03 ABS, 17 Gösterge, 46 Konfor modüllerine girip kodlama yapabilirsin." },
+  vag_can: { bus: "STP33", ubus: "STP33", tab: "uds", tip: "Yeni VAG / MQB: SW3 hepsi OFF. HS-CAN 500k üzerinden tüm UDS modüllere erişilebilir." },
+  renault: { bus: "ATSP0", ubus: "STP33", tab: "uds", tip: "Renault / Dacia: SW3 hepsi OFF. UDS modüllerinde gerekirse CEA alanına modül adresini girin." },
+  bmw: { bus: "ATSP0", ubus: "STP33", tab: "uds", tip: "BMW: Eski E46/E39 K2 hattı için SW3 #3 (Pin 8) ON yapılabilir. E/F serisi CAN modüllerinde UDS CEA kullanılabilir." },
+};
+
+function applyProfile(key, switchTab) {
+  const p = PROFILES[key] || PROFILES.auto;
+  localStorage.setItem("uniobd_profile", key);
+  if (p.bus) $("oBus").value = p.bus;
+  if (p.ubus) $("uBus").value = p.ubus;
+  if (p.kwp) { $("kProfile").value = p.kwp; $("kProfile").onchange(); }
+  $("profileTip").textContent = p.tip;
+  $("profileTip").hidden = !p.tip;
+  if (switchTab && p.tab) selectTab(p.tab);
+}
+$("vProfile").onchange = () => applyProfile($("vProfile").value, true);
+
+/* ---------- Transport ---------- */
+
+let link = null;
+let rx = "";
+let pending = null;
+const queue = [];
+
+function log(dir, text) {
+  const el = $("log");
+  el.textContent += dir + " " + text.replace(/\r/g, "⏎") + "\n";
+  if (el.textContent.length > 50000) el.textContent = el.textContent.slice(-35000);
+  el.scrollTop = el.scrollHeight;
+}
+
+function setStatus(text, state) {
+  $("stat").textContent = text;
+  $("dot").className = "dot" + (state ? " " + state : "");
+  const on = !!link;
+  for (const id of ["bUsb", "bBle", "bSim"]) $(id).disabled = on;
+  $("bOff").disabled = !on;
+}
+
+function onData(text) {
+  rx += text;
+  let i;
+  while ((i = rx.indexOf(">")) >= 0) {
+    const resp = rx.slice(0, i);
+    rx = rx.slice(i + 1);
+    log("<", resp);
+    if (pending) {
+      clearTimeout(pending.timer);
+      const p = pending;
+      pending = null;
+      p.resolve(resp);
+      pump();
+    }
+  }
+}
+
+function pump() {
+  if (pending || !queue.length || !link) return;
+  const job = queue.shift();
+  pending = {
+    resolve: (r) => job.resolve(clean(r, job.cmd)),
+    reject: job.reject,
+    timer: setTimeout(() => {
+      pending = null;
+      job.reject(new Error("Cevap gelmedi: " + job.cmd));
+      pump();
+    }, job.timeout),
+  };
+  log(">", job.cmd);
+  link.send(job.cmd + "\r");
+}
+
+function clean(resp, cmd) {
+  return resp.split(/[\r\n]+/).map((s) => s.trim()).filter((s) => s && s !== cmd);
+}
+
+function cmd(c, timeout = 6000) {
+  if (!link) return Promise.reject(new Error("Bağlı değil"));
+  return new Promise((resolve, reject) => {
+    queue.push({ cmd: c, timeout, resolve, reject });
+    pump();
+  });
+}
+
+function dropLink(reason) {
+  link = null;
+  rx = "";
+  if (pending) { clearTimeout(pending.timer); pending.reject(new Error(reason)); pending = null; }
+  while (queue.length) queue.shift().reject(new Error(reason));
+  stopLive();
+  setVag(false);
+  setKwp(false);
+  setStatus(reason || "Bağlı değil", "");
+}
+
+async function adapterInit(name) {
+  setStatus(name + ": hazırlanıyor", "busy");
+  await cmd("ATZ", 4000).catch(() => {});
+  await cmd("ATE0");
+  await cmd("ATS1");
+  await cmd("ATH0");
+  const id = await cmd("ATI");
+  const who = await cmd("AT@1").catch(() => []);
+  setStatus(name + ": " + (who[0] || id[0] || "adaptör"), "on");
+}
+
+async function connectUsb() {
+  if (!("serial" in navigator)) return alert("Bu tarayıcı USB seri bağlantıyı desteklemiyor. Chrome veya Edge kullanın.");
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 38400 });
+  const writer = port.writable.getWriter();
+  const reader = port.readable.getReader();
+  const dec = new TextDecoder();
+  link = {
+    send: (t) => writer.write(new TextEncoder().encode(t)),
+    close: async () => { try { await reader.cancel(); writer.releaseLock(); await port.close(); } catch (e) {} },
+  };
+  (async () => {
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        onData(dec.decode(value));
+      }
+    } catch (e) {}
+    if (link) dropLink("USB bağlantısı koptu");
+  })();
+  try {
+    await adapterInit("USB");
+  } catch (e) {
+    const l = link;
+    dropLink("Bağlı değil");
+    if (l) await l.close();
+    throw e;
+  }
+}
+
+async function connectBle() {
+  if (!("bluetooth" in navigator)) return alert("Bu tarayıcı Bluetooth'u desteklemiyor. Android'de veya bilgisayarda Chrome kullanın (iPhone desteklemiyor).");
+  const dev = await navigator.bluetooth.requestDevice({
+    filters: [{ namePrefix: "UniOBD" }],
+    optionalServices: [0xfff0, 0xffe0],
+  });
+  const gatt = await dev.gatt.connect();
+  const svc = await gatt.getPrimaryService(0xfff0);
+  const notify = await svc.getCharacteristic(0xfff1);
+  const write = await svc.getCharacteristic(0xfff2);
+  const dec = new TextDecoder();
+  notify.addEventListener("characteristicvaluechanged", (ev) => onData(dec.decode(ev.target.value)));
+  await notify.startNotifications();
+  dev.addEventListener("gattserverdisconnected", () => { if (link) dropLink("Bluetooth bağlantısı koptu"); });
+  let chain = Promise.resolve();
+  link = {
+    send: (t) => {
+      const data = new TextEncoder().encode(t);
+      for (let i = 0; i < data.length; i += 20) {
+        const part = data.slice(i, i + 20);
+        chain = chain.then(() => write.writeValueWithoutResponse ? write.writeValueWithoutResponse(part) : write.writeValue(part)).catch(() => {});
+      }
+    },
+    close: () => gatt.disconnect(),
+  };
+  try {
+    await adapterInit("Bluetooth");
+  } catch (e) {
+    const l = link;
+    dropLink("Bağlı değil");
+    if (l) l.close();
+    throw e;
+  }
+}
+
+function connectSim() {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket($("simUrl").value.trim());
+    ws.onopen = async () => {
+      link = { send: (t) => ws.send(t), close: () => ws.close() };
+      try { await adapterInit("Simülatör"); resolve(); }
+      catch (e) { const l = link; dropLink("Bağlı değil"); if (l) l.close(); reject(e); }
+    };
+    ws.onmessage = (ev) => onData(typeof ev.data === "string" ? ev.data : "");
+    ws.onerror = () => reject(new Error("Simülatöre bağlanılamadı"));
+    ws.onclose = () => { if (link) dropLink("Simülatör bağlantısı kapandı"); };
+  });
+}
+
+async function guard(fn, msgEl) {
+  try { await fn(); }
+  catch (e) { if (msgEl) show(msgEl, e.message || String(e), "bad"); else setStatus(e.message || String(e), ""); }
+}
+
+$("bUsb").onclick = () => guard(connectUsb);
+$("bBle").onclick = () => guard(connectBle);
+$("bSim").onclick = () => guard(connectSim);
+$("bOff").onclick = async () => {
+  if (vagOn) await cmd("VWE").catch(() => {});
+  const l = link;
+  dropLink("Bağlı değil");
+  if (l) l.close();
+};
+
+/* ---------- Tabs ---------- */
+
+function selectTab(name) {
+  stopLive();
+  for (const x of document.querySelectorAll(".tabs button")) x.classList.toggle("active", x.dataset.tab === name);
+  for (const t of ["dash", "obd", "kwp", "uds", "vag"]) $("tab-" + t).hidden = t !== name;
+}
+for (const b of document.querySelectorAll(".tabs button")) {
+  b.onclick = () => selectTab(b.dataset.tab);
+}
+
+function show(el, text, kind) {
+  $(el).textContent = text;
+  $(el).className = "msg" + (kind ? " " + kind : "");
+}
+
+function tiles(el, items) {
+  $(el).innerHTML = items.map(([l, v, u]) =>
+    `<div class="tile"><div class="l">${l}</div><div class="v">${v}<small> ${u}</small></div></div>`).join("");
+}
+
+/* ---------- Shared DTC & Helpers ---------- */
+
+const ERRORS = ["NO DATA", "UNABLE TO CONNECT", "CAN ERROR", "BUS INIT: ...ERROR", "BUS ERROR", "?", "STOPPED"];
+let isCan = true;
+const lastReport = { proto: "", vin: "", ready: "", dtcs: [] };
+
+const DTC_DESC = {
+  P0100: "MAF / Hava akış devresi arızası", P0101: "MAF sensörü aralık/performans",
+  P0102: "MAF sensörü düşük giriş", P0103: "MAF sensörü yüksek giriş",
+  P0105: "MAP / Barometrik basınç devresi", P0106: "MAP sensörü aralık/performans",
+  P0107: "MAP düşük giriş", P0108: "MAP yüksek giriş",
+  P0110: "Emme havası sıcaklık (IAT) devresi", P0113: "IAT yüksek giriş",
+  P0115: "Motor suyu sıcaklığı (ECT) devresi", P0117: "ECT düşük giriş",
+  P0118: "ECT yüksek giriş", P0120: "Gaz kelebeği konum sensörü (TPS)",
+  P0122: "TPS düşük voltaj", P0123: "TPS yüksek voltaj",
+  P0128: "Termostat / Soğutma suyu sıcaklığı düşük", P0130: "O2 sensörü devresi (B1S1)",
+  P0131: "O2 düşük voltaj (B1S1)", P0132: "O2 yüksek voltaj (B1S1)",
+  P0133: "O2 yavaş tepki (B1S1)", P0134: "O2 aktivite yok (B1S1)",
+  P0135: "O2 ısıtıcı devresi (B1S1)", P0136: "O2 sensörü devresi (B1S2)",
+  P0141: "O2 ısıtıcı devresi (B1S2)", P0171: "Sistem çok fakir (Bank 1)",
+  P0172: "Sistem çok zengin (Bank 1)", P0190: "Yakıt rayı basınç sensörü",
+  P0201: "Enjektör 1 devresi", P0202: "Enjektör 2 devresi",
+  P0203: "Enjektör 3 devresi", P0204: "Enjektör 4 devresi",
+  P0230: "Yakıt pompası birincil devresi", P0299: "Turbo / süperşarj düşük basınç",
+  P0300: "Rastgele / çoklu silindir tekleme", P0301: "Silindir 1 tekleme",
+  P0302: "Silindir 2 tekleme", P0303: "Silindir 3 tekleme", P0304: "Silindir 4 tekleme",
+  P0325: "Vuruntu sensörü 1 devresi", P0335: "Krank mili konum (CKP) sensörü",
+  P0336: "CKP aralık/performans", P0340: "Eksantrik konum (CMP) sensörü",
+  P0341: "CMP aralık/performans", P0351: "Ateşleme bobini A", P0352: "Ateşleme bobini B",
+  P0400: "EGR akış arızası", P0401: "EGR akışı yetersiz", P0404: "EGR valf pozisyonu",
+  P0420: "Katalizör verimliliği düşük (B1)", P0442: "EVAP küçük kaçak",
+  P0443: "EVAP purge valfi devresi", P0455: "EVAP büyük kaçak",
+  P0480: "Soğutma fanı 1 kontrol devresi", P0500: "Araç hız sensörü (VSS)",
+  P0505: "Rölanti kontrol (IAC) sistemi", P0507: "Rölanti devri beklenenden yüksek",
+  P0562: "Sistem voltajı düşük", P0563: "Sistem voltajı yüksek",
+  P0600: "Seri iletişim bağlantısı", P0606: "ECU işlemci arızası",
+  P0700: "Şanzıman kontrol sistemi (MIL)",
+  C0031: "Sol ön tekerlek hız sensörü (ABS)", C0034: "Sağ ön tekerlek hız sensörü (ABS)",
+  C0037: "Sol arka tekerlek hız sensörü (ABS)", C003A: "Sağ arka tekerlek hız sensörü (ABS)",
+  C0040: "Fren pedalı anahtarı devresi", C0051: "Direksiyon açı sensörü (SAS)",
+  C006B: "ABS hidrolik valf / basınç kontrol", C0110: "ABS dönüş pompası motoru",
+  C0121: "ABS valf rölesi devresi", C0131: "ABS basınç sensörü devresi",
+  C0241: "EBD / Solenoid valf arızası", C0550: "ABS ECU dahili arızası",
+  C1095: "ABS hidrolik pompa motoru", C1145: "Sağ ön tekerlek hız sensörü",
+  C1155: "Sol ön tekerlek hız sensörü", C1165: "Sağ arka tekerlek hız sensörü",
+  C1175: "Sol arka tekerlek hız sensörü", C1233: "Sol ön tekerlek sinyali eksik",
+  C1234: "Sağ ön tekerlek sinyali eksik", C1235: "Sağ arka tekerlek sinyali eksik",
+  C1236: "Sol arka tekerlek sinyali eksik",
+  B0001: "Sürücü ön airbag kademe 1", B0010: "Yolcu ön airbag kademe 1",
+  B0020: "Sol yan airbag devresi", B0028: "Sağ yan airbag devresi",
+  B0050: "Sürücü emniyet kemeri sensörü", B0090: "Ön çarpışma sensörü",
+  B1000: "Airbag / Gövde ECU dahili arızası",
+  U0001: "Yüksek hızlı CAN veri yolu hatası", U0100: "Motor ECU (ECM) ile iletişim kaybı",
+  U0101: "Şanzıman (TCM) ile iletişim kaybı", U0121: "ABS modülü ile iletişim kaybı",
+  U0140: "Gövde modülü (BCM) ile iletişim kaybı", U0155: "Gösterge (IPC) ile iletişim kaybı",
+};
+
+function bytesOf(lines) {
+  const out = [];
+  for (let l of lines) {
+    if (l === "SEARCHING..." || l.startsWith("BUS INIT")) continue;
+    if (/^[0-9A-F]{3}$/.test(l)) continue;
+    l = l.replace(/^[0-9A-F]:\s*/, "");
+    for (const h of l.split(/\s+/)) if (/^[0-9A-F]{2}$/.test(h)) out.push(parseInt(h, 16));
+  }
+  return out;
+}
+
+function failed(lines) {
+  return lines.find((l) => ERRORS.includes(l) || l.startsWith("BUS INIT: ...ERROR"));
+}
+
+function dtcName(b1, b2) {
+  return "PCBU"[b1 >> 6] + ((b1 >> 4) & 3) + (b1 & 15).toString(16).toUpperCase() +
+    b2.toString(16).toUpperCase().padStart(2, "0");
+}
+
+function recordDtc(src, code, kind) {
+  lastReport.dtcs.push([`${src}: ${code}`, kind, DTC_DESC[code] || "–"]);
+}
+
+/* ---------- PID Catalog (SAE J1979) ---------- */
+
+const PID_CATALOG = [
+  ["0C", "Devir", "dev/dk", 2, (b) => Math.round((b[0] * 256 + b[1]) / 4), true],
+  ["0D", "Hız", "km/s", 1, (b) => b[0], true],
+  ["05", "Motor suyu", "°C", 1, (b) => b[0] - 40, true],
+  ["04", "Motor yükü", "%", 1, (b) => (b[0] * 100 / 255).toFixed(0), true],
+  ["11", "Gaz kelebeği", "%", 1, (b) => (b[0] * 100 / 255).toFixed(0), true],
+  ["0F", "Emme havası", "°C", 1, (b) => b[0] - 40, true],
+  ["0B", "MAP basınç", "kPa", 1, (b) => b[0], true],
+  ["10", "MAF hava", "g/s", 2, (b) => ((b[0] * 256 + b[1]) / 100).toFixed(1), true],
+  ["06", "STFT B1", "%", 1, (b) => ((b[0] - 128) * 100 / 128).toFixed(1), true],
+  ["07", "LTFT B1", "%", 1, (b) => ((b[0] - 128) * 100 / 128).toFixed(1), true],
+  ["0E", "Avans", "°", 1, (b) => (b[0] / 2 - 64).toFixed(1), true],
+  ["0A", "Yakıt basıncı", "kPa", 1, (b) => b[0] * 3, false],
+  ["08", "STFT B2", "%", 1, (b) => ((b[0] - 128) * 100 / 128).toFixed(1), false],
+  ["09", "LTFT B2", "%", 1, (b) => ((b[0] - 128) * 100 / 128).toFixed(1), false],
+  ["14", "O2 B1S1", "V", 2, (b) => (b[0] / 200).toFixed(2), false],
+  ["15", "O2 B1S2", "V", 2, (b) => (b[0] / 200).toFixed(2), false],
+  ["1F", "Çalışma süresi", "sn", 2, (b) => b[0] * 256 + b[1], false],
+  ["21", "MIL ile km", "km", 2, (b) => b[0] * 256 + b[1], false],
+  ["2F", "Yakıt seviyesi", "%", 1, (b) => (b[0] * 100 / 255).toFixed(0), false],
+  ["33", "Barometrik", "kPa", 1, (b) => b[0], false],
+  ["3C", "Katalizör B1", "°C", 2, (b) => ((b[0] * 256 + b[1]) / 10 - 40).toFixed(0), false],
+  ["42", "ECU voltaj", "V", 2, (b) => ((b[0] * 256 + b[1]) / 1000).toFixed(2), false],
+  ["46", "Dış hava", "°C", 1, (b) => b[0] - 40, false],
+  ["5C", "Yağ sıcaklığı", "°C", 1, (b) => b[0] - 40, false],
+];
+const activePids = new Set(PID_CATALOG.filter((p) => p[5]).map((p) => p[0]));
+
+async function readPid(pid) {
+  const def = PID_CATALOG.find((p) => p[0] === pid);
+  if (!def) return null;
+  const b = bytesOf(await cmd("01" + pid));
+  const i = b.findIndex((x, k) => x === 0x41 && b[k + 1] === parseInt(pid, 16));
+  if (i < 0 || b.length < i + 2 + def[3]) return null;
+  return def[4](b.slice(i + 2));
+}
+
+/* ---------- Dashboard: SVG Gauges, 0-100 Timer, CSV Logger ---------- */
+
+let dashTimer = null;
+let perfState = "idle"; // idle | armed | running | done
+let perfT0 = 0, perf60 = null, perf100 = null;
+let recOn = false;
+const recRows = [];
+
+function setArc(arcId, txtId, val, min, max, warnHi, warnLo) {
+  const arc = $(arcId);
+  if (val === null || val === undefined || Number.isNaN(Number(val))) {
+    $(txtId).textContent = "–";
+    arc.style.strokeDashoffset = "242";
+    return;
+  }
+  const n = Number(val);
+  $(txtId).textContent = String(val);
+  const frac = Math.max(0, Math.min(1, (n - min) / (max - min)));
+  arc.style.strokeDashoffset = String(242 * (1 - frac));
+  const bad = (warnHi !== null && n >= warnHi) || (warnLo !== null && n <= warnLo);
+  arc.style.stroke = bad ? "var(--bad)" : "var(--accent)";
+}
+
+$("pStart").onclick = () => {
+  perfState = "armed";
+  perfT0 = 0; perf60 = null; perf100 = null;
+  $("pStart").textContent = "0–100 Ölçer: Hazır (0 km/s bekle)";
+  show("dMsg", "Araç tamamen durduğunda (0 km/s) ölçüm kurulur, hareket edince başlar.", "");
+  if (!$("dLive").checked) { $("dLive").checked = true; $("dLive").onchange(); }
+};
+
+$("dRec").onclick = () => {
+  recOn = !recOn;
+  $("dRec").textContent = recOn ? "Kaydı Durdur" : "Kayıt Başlat";
+  if (recOn && recRows.length === 0) {
+    recRows.push("zaman,devir,hiz,su_c,yuk_pct,gaz_pct,maf_gs,aku_v");
+  }
+};
+
+$("dCsv").onclick = () => {
+  const blob = new Blob([recRows.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "uniobd-telemetri.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+async function dashTick() {
+  const rpm = await readPid("0C");
+  const spd = await readPid("0D");
+  const clt = await readPid("05");
+  const load = await readPid("04");
+  const thr = await readPid("11");
+  const map = await readPid("0B");
+  const maf = await readPid("10");
+  const rv = ((await cmd("ATRV"))[0] || "").replace("V", "");
+  const bat = rv ? Number(rv) : null;
+
+  setArc("gRpmArc", "gRpmTxt", rpm, 0, 7000, 6000, null);
+  setArc("gSpdArc", "gSpdTxt", spd, 0, 220, null, null);
+  setArc("gCltArc", "gCltTxt", clt, 40, 120, 102, null);
+  setArc("gBatArc", "gBatTxt", bat !== null ? bat.toFixed(1) : null, 10, 15.5, 14.9, 11.8);
+
+  let fuelStr = "–", fuelUnit = "";
+  if (maf !== null) {
+    const lph = (Number(maf) / 14.7) * 3600 / 745; // benzin ~745 g/L
+    if (spd !== null && Number(spd) >= 5) {
+      fuelStr = ((lph / Number(spd)) * 100).toFixed(1);
+      fuelUnit = "L/100km";
+    } else {
+      fuelStr = lph.toFixed(1);
+      fuelUnit = "L/sa";
+    }
+  }
+  tiles("dStrip", [
+    ["Motor Yükü", load ?? "–", "%"],
+    ["Gaz Kelebeği", thr ?? "–", "%"],
+    ["MAP Basınç", map ?? "–", "kPa"],
+    ["Anlık Tüketim", fuelStr, fuelUnit],
+  ]);
+
+  if (spd !== null) {
+    const s = Number(spd);
+    if (perfState === "armed" && s > 0) {
+      perfState = "running";
+      perfT0 = performance.now();
+      show("dMsg", "Ölçüm başladı!", "ok");
+    } else if (perfState === "running") {
+      const dt = (performance.now() - perfT0) / 1000;
+      if (perf60 === null && s >= 60) perf60 = dt;
+      if (s >= 100) {
+        perf100 = dt;
+        perfState = "done";
+        $("pStart").textContent = "0–100 Ölçer: Tekrar";
+      }
+      const p60 = perf60 !== null ? perf60.toFixed(2) + " s" : "…";
+      const p100 = perf100 !== null ? perf100.toFixed(2) + " s" : dt.toFixed(1) + " s";
+      show("dMsg", `0–60: ${p60}  |  0–100: ${p100}`, perf100 !== null ? "ok" : "");
+    }
+  }
+
+  if (recOn) {
+    recRows.push([new Date().toISOString(), rpm ?? "", spd ?? "", clt ?? "", load ?? "", thr ?? "", maf ?? "", bat ?? ""].join(","));
+    $("dRecCnt").textContent = String(recRows.length - 1);
+    $("dCsv").disabled = recRows.length <= 1;
+  }
+}
+
+$("dLive").onchange = () => {
+  if (!$("dLive").checked) { clearTimeout(dashTimer); dashTimer = null; return; }
+  const loop = async () => {
+    try { await dashTick(); } catch (e) { stopLive(); return show("dMsg", e.message, "bad"); }
+    if ($("dLive").checked) dashTimer = setTimeout(loop, 180);
+  };
+  loop();
+};
+
+/* ---------- OBD-II Tab ---------- */
+
+async function obdConnect() {
+  show("oMsg", "Araç aranıyor (CAN, sonra K-line)…");
+  const r = await cmd("0100", 20000);
+  const err = failed(r);
+  if (err) return show("oMsg", err === "UNABLE TO CONNECT" ? "Araç standart OBD-II'ye cevap vermedi. Geely ABS için “KWP2000 ABS”, eski VAG için “Eski VAG” sekmesini deneyin." : err, "bad");
+  const dp = await cmd("ATDP");
+  const dpn = (await cmd("ATDPN"))[0] || "";
+  isCan = /[6-9A-C]$/.test(dpn);
+  lastReport.proto = dp[0] || "";
+  show("oMsg", "Bağlandı: " + lastReport.proto, "ok");
+}
+
+function parseDtcBytes(b, modeResp) {
+  const out = [];
+  while (b.length) {
+    const i = b.indexOf(modeResp);
+    if (i < 0) break;
+    b = b.slice(i + 1);
+    if (isCan) { const n = b.shift(); for (let k = 0; k < n && b.length >= 2; k++) out.push(b.splice(0, 2)); }
+    else { for (let k = 0; k < 3 && b.length >= 2; k++) { const c = b.splice(0, 2); if (c[0] || c[1]) out.push(c); } }
+  }
+  return out;
+}
+
+async function obdDtc() {
+  const modes = [["03", 0x43, "Kayıtlı"], ["07", 0x47, "Bekleyen"], ["0A", 0x4A, "Kalıcı"]];
+  const rows = [];
+  for (const [m, resp, kind] of modes) {
+    const r = await cmd(m, 8000);
+    const err = failed(r);
+    if (err === "NO DATA") continue;
+    if (err && m === "03") return show("oMsg", err, "bad");
+    if (err) continue;
+    for (const [x, y] of parseDtcBytes(bytesOf(r), resp)) {
+      const code = dtcName(x, y);
+      rows.push([code, kind, DTC_DESC[code] || "–"]);
+      recordDtc("OBD", code, kind);
+    }
+  }
+  const tb = $("oTable").tBodies[0];
+  tb.innerHTML = "";
+  for (const [code, kind, desc] of rows) {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = code;
+    tr.insertCell().textContent = kind;
+    tr.insertCell().textContent = desc;
+  }
+  $("oTable").hidden = !rows.length;
+  show("oMsg", rows.length ? rows.length + " arıza kodu" : "Kayıtlı / bekleyen / kalıcı arıza kodu yok", rows.length ? "" : "ok");
+}
+
+async function obdClear() {
+  if (!confirm("Motor arıza kodları ve hazır olma (readiness) verileri silinecek. Kontak açık, motor kapalı olmalı. Devam edilsin mi?")) return;
+  const r = await cmd("04", 8000);
+  const err = failed(r);
+  if (err) return show("oMsg", err, "bad");
+  show("oMsg", "Arıza kodları silindi", "ok");
+  $("oTable").hidden = true;
+}
+
+async function obdReady() {
+  const r = await cmd("0101", 8000);
+  const err = failed(r);
+  if (err) return show("oMsg", err, "bad");
+  const b = bytesOf(r);
+  const i = b.findIndex((x, k) => x === 0x41 && b[k + 1] === 0x01);
+  if (i < 0 || b.length < i + 6) return show("oMsg", "Hazırlık verisi okunamadı", "bad");
+  const [a, mB, mC, mD] = [b[i + 2], b[i + 3], b[i + 4], b[i + 5]];
+  const mil = (a & 0x80) !== 0;
+  const cnt = a & 0x7F;
+  const isSpark = (mB & 0x08) === 0;
+  const inc = (mC & ~mD) !== 0;
+  lastReport.ready = `MIL: ${mil ? "YANIK" : "SÖNÜK"}, DTC: ${cnt}, Hazırlık: ${inc ? "Eksik var" : "Hazır"}`;
+  tiles("oTiles", [
+    ["Arıza Lambası (MIL)", mil ? "YANIK" : "SÖNÜK", ""],
+    ["Kayıtlı DTC", cnt, "adet"],
+    ["Ateşleme Tipi", isSpark ? "Benzin" : "Dizel", ""],
+    ["Muayene Hazırlık", inc ? "EKSİK VAR" : "HAZIR", ""],
+  ]);
+  const mons = [
+    ["Tekleme (Misfire)", mB & 0x01, mB & 0x10],
+    ["Yakıt Sistemi", mB & 0x02, mB & 0x20],
+    ["Bileşenler", mB & 0x04, mB & 0x40],
+    ["Katalizör", mC & 0x01, mD & 0x01],
+    ["EVAP Sistemi", mC & 0x04, mD & 0x04],
+    ["O2 Sensörü", mC & 0x20, mD & 0x20],
+    ["O2 Isıtıcı", mC & 0x40, mD & 0x40],
+    ["EGR / VVT", mC & 0x80, mD & 0x80],
+  ];
+  const tb = $("oReadyTable").tBodies[0];
+  tb.innerHTML = "";
+  for (const [name, sup, notReady] of mons) {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = name;
+    const td = tr.insertCell();
+    td.innerHTML = !sup ? '<span class="badge na">Desteklenmiyor</span>'
+      : notReady ? '<span class="badge bad">Eksik</span>'
+      : '<span class="badge ok">Hazır</span>';
+  }
+  $("oReadyTable").hidden = false;
+  show("oMsg", "Muayene hazırlık (0101) okundu", mil ? "bad" : "ok");
+}
+
+async function obdFreeze() {
+  const fPids = [
+    ["02", "Kayıtlı Kod", "", 2, (b) => (b[0] || b[1]) ? dtcName(b[0], b[1]) : "Yok"],
+    ["0C", "Devir", "dev/dk", 2, (b) => Math.round((b[0] * 256 + b[1]) / 4)],
+    ["0D", "Hız", "km/s", 1, (b) => b[0]],
+    ["05", "Motor suyu", "°C", 1, (b) => b[0] - 40],
+    ["04", "Motor yükü", "%", 1, (b) => (b[0] * 100 / 255).toFixed(0)],
+  ];
+  const out = [];
+  for (const [pid, label, unit, need, fn] of fPids) {
+    const r = await cmd("02" + pid + "00");
+    if (failed(r)) { out.push([label, "–", unit]); continue; }
+    const b = bytesOf(r);
+    const i = b.findIndex((x, k) => x === 0x42 && b[k + 1] === parseInt(pid, 16));
+    const off = (i >= 0 && b[i + 2] === 0x00) ? i + 3 : i + 2;
+    out.push([label, (i >= 0 && b.length >= off + need) ? fn(b.slice(off)) : "–", unit]);
+  }
+  tiles("oTiles", out);
+  show("oMsg", "Dondurulmuş kare (Freeze Frame) okundu", "ok");
+}
+
+async function obdDiscover() {
+  const sup = new Set();
+  for (const base of [0x00, 0x20, 0x40]) {
+    const cmdHex = "01" + base.toString(16).toUpperCase().padStart(2, "0");
+    const r = await cmd(cmdHex, 8000);
+    if (failed(r)) continue;
+    const b = bytesOf(r);
+    const i = b.findIndex((x, k) => x === 0x41 && b[k + 1] === base);
+    if (i < 0 || b.length < i + 6) continue;
+    for (let byteIdx = 0; byteIdx < 4; byteIdx++) {
+      const val = b[i + 2 + byteIdx];
+      for (let bit = 0; bit < 8; bit++) {
+        if (val & (0x80 >> bit)) {
+          const pidNum = base + byteIdx * 8 + bit + 1;
+          sup.add(pidNum.toString(16).toUpperCase().padStart(2, "0"));
+        }
+      }
+    }
+    if (!sup.has((base + 0x20).toString(16).toUpperCase().padStart(2, "0"))) break;
+  }
+  const box = $("oPidBox");
+  box.innerHTML = "";
+  let matched = 0;
+  for (const [pid, name] of PID_CATALOG) {
+    if (!sup.has(pid)) continue;
+    matched++;
+    const lbl = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = activePids.has(pid);
+    cb.onchange = () => { if (cb.checked) activePids.add(pid); else activePids.delete(pid); };
+    lbl.append(cb, `${name} (${pid})`);
+    box.appendChild(lbl);
+  }
+  box.hidden = matched === 0;
+  show("oMsg", matched ? `${matched} adet desteklenen sensör PID'i keşfedildi` : "Desteklenen PID listesi alınamadı", matched ? "ok" : "bad");
+}
+
+const WMI = {
+  WVW: "VW", WV1: "VW Ticari", WAU: "Audi", TRU: "Audi", VSS: "Seat", TMB: "Skoda",
+  WF0: "Ford Avrupa", "1FA": "Ford ABD", ZFA: "Fiat", ZAR: "Alfa Romeo", "1C4": "Jeep",
+  VF1: "Renault", VF3: "Peugeot", VF7: "Citroën", WBA: "BMW", WDB: "Mercedes",
+  NMT: "Toyota TR", NLH: "Hyundai TR", NM0: "Ford Otosan", LB3: "Geely",
+};
+
+function decodeVinInfo(vin) {
+  if (vin.length !== 17) return "";
+  const mfr = WMI[vin.slice(0, 3)] || "";
+  const yrs = "ABCDEFGHJKLMNPRSTVWXY123456789";
+  const yi = yrs.indexOf(vin[9]);
+  let yr = "";
+  if (yi >= 0) yr = String((yi < 20 && /[A-Z]/.test(vin[6])) ? 2010 + yi : 1980 + yi + (yi < 9 ? 30 : 0));
+  return [mfr, yr].filter(Boolean).join(" ");
+}
+
+async function obdVin() {
+  const r = await cmd("0902", 8000);
+  const err = failed(r);
+  if (err) return show("oMsg", err, "bad");
+  const raw = [];
+  for (let l of r) {
+    if (l === "SEARCHING..." || l.startsWith("BUS INIT") || /^[0-9A-F]{3}$/.test(l)) continue;
+    l = l.replace(/^[0-9A-F]:\s*/, "");
+    const seg = l.split(/\s+/).filter((h) => /^[0-9A-F]{2}$/.test(h)).map((h) => parseInt(h, 16));
+    if (seg[0] === 0x49 && seg[1] === 0x02 && seg.length > 3) raw.push(...seg.slice(3));
+    else raw.push(...seg);
+  }
+  const i = raw.indexOf(0x49);
+  const body = (i >= 0 && raw[i + 1] === 0x02) ? raw.slice(i + 3) : raw;
+  const txt = String.fromCharCode(...body.filter((c) => (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5A))).slice(-17);
+  const info = decodeVinInfo(txt);
+  lastReport.vin = txt + (info ? " (" + info + ")" : "");
+  show("oMsg", txt ? "VIN: " + lastReport.vin : "VIN okunamadı", txt ? "ok" : "bad");
+}
+
+function downloadReport() {
+  const lines = [
+    "UniOBD Teşhis Raporu — " + new Date().toLocaleString("tr-TR"),
+    "Bağlantı: " + $("stat").textContent,
+    "Protokol: " + (lastReport.proto || "–"),
+    "VIN: " + (lastReport.vin || "–"),
+    "Hazırlık: " + (lastReport.ready || "–"),
+    "",
+    "Okunan Arıza Kodları:",
+    ...(lastReport.dtcs.length ? lastReport.dtcs.map(([c, k, d]) => `  - ${c} [${k}]: ${d}`) : ["  Kayıt yok"]),
+  ];
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "uniobd-rapor.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+let liveTimer = null;
+const chartRpm = [];
+const chartTemp = [];
+
+function drawChart() {
+  const cv = $("oChart");
+  cv.hidden = false;
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const plot = (arr, maxVal, color) => {
+    if (arr.length < 2) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    arr.forEach((v, idx) => {
+      const x = (idx / 59) * W;
+      const y = H - 8 - Math.max(0, Math.min(1, v / maxVal)) * (H - 16);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+  plot(chartRpm, 6000, "#4c8dff");
+  plot(chartTemp, 120, "#f97316");
+  ctx.fillStyle = "#98a2b3";
+  ctx.font = "12px system-ui";
+  ctx.fillText("Mavi: Devir (0-6000)   Turuncu: Motor suyu (0-120°C)", 10, 16);
+}
+
+async function liveTick() {
+  const vals = [];
+  let rpmVal = null, tempVal = null;
+  for (const [pid, name, unit] of PID_CATALOG) {
+    if (!activePids.has(pid)) continue;
+    const v = await readPid(pid);
+    if (v !== null && pid === "0C") rpmVal = Number(v);
+    if (v !== null && pid === "05") tempVal = Number(v);
+    vals.push([name, v ?? "–", unit]);
+  }
+  const rv = (await cmd("ATRV"))[0] || "–";
+  vals.push(["Akü", rv.replace("V", ""), "V"]);
+  tiles("oTiles", vals);
+  if (rpmVal !== null) {
+    chartRpm.push(rpmVal); if (chartRpm.length > 60) chartRpm.shift();
+    chartTemp.push(tempVal ?? 0); if (chartTemp.length > 60) chartTemp.shift();
+    drawChart();
+  }
+}
+
+function stopLive() {
+  if (dashTimer) clearTimeout(dashTimer);
+  dashTimer = null;
+  $("dLive").checked = false;
+  if (liveTimer) clearTimeout(liveTimer);
+  liveTimer = null;
+  $("oLive").checked = false;
+  if (grpTimer) clearTimeout(grpTimer);
+  grpTimer = null;
+  $("vGrpLive").checked = false;
+}
+
+$("oLive").onchange = () => {
+  if (!$("oLive").checked) { clearTimeout(liveTimer); liveTimer = null; return; }
+  const loop = async () => {
+    try { await liveTick(); } catch (e) { stopLive(); return show("oMsg", e.message, "bad"); }
+    if ($("oLive").checked) liveTimer = setTimeout(loop, 250);
+  };
+  loop();
+};
+$("oBus").onchange = () => guard(async () => {
+  if (!link) return;
+  const v = $("oBus").value;
+  await cmd(v);
+  if (v.startsWith("STP")) isCan = true;
+  else if (v === "ATSP5" || v === "ATSP3") isCan = false;
+  show("oMsg", "Hat seçildi: " + $("oBus").selectedOptions[0].text, "ok");
+}, "oMsg");
+$("oConnect").onclick = () => guard(obdConnect, "oMsg");
+$("oDtc").onclick = () => guard(obdDtc, "oMsg");
+$("oClear").onclick = () => guard(obdClear, "oMsg");
+$("oReady").onclick = () => guard(obdReady, "oMsg");
+$("oFreeze").onclick = () => guard(obdFreeze, "oMsg");
+$("oVin").onclick = () => guard(obdVin, "oMsg");
+$("oDiscover").onclick = () => guard(obdDiscover, "oMsg");
+$("oReport").onclick = downloadReport;
+
+/* ---------- KWP2000 ABS / Airbag ---------- */
+
+function setKwp(on) {
+  for (const id of ["kIdent", "kDtc", "kClear", "kLocalRead"]) $(id).disabled = !on;
+  if (!on) { $("kIdentOut").textContent = ""; $("kTiles").innerHTML = ""; }
+}
+
+$("kProfile").onchange = () => {
+  const [hdr, pr] = $("kProfile").value.split(":");
+  $("kHeader").value = hdr;
+  $("kProto").value = pr;
+};
+
+async function kwpConnect(hdrOverride, protoOverride) {
+  const hdr = (hdrOverride || $("kHeader").value).trim().toUpperCase();
+  const pr = protoOverride || $("kProto").value;
+  if (!/^[0-9A-F]{6}$/.test(hdr)) throw new Error("Başlık 6 hane hex olmalı (ör. 8128F1)");
+  setKwp(false);
+  show("kMsg", "KWP2000 modülüne bağlanılıyor (" + hdr + ")…");
+  await cmd("ATSP" + pr);
+  await cmd("ATSH" + hdr);
+  const initCmd = pr === "5" ? "ATFI" : "ATSI";
+  const ir = await cmd(initCmd, 10000);
+  if (failed(ir)) {
+    const sr = await cmd("1081", 8000);
+    if (failed(sr)) return show("kMsg", "Modül cevap vermedi (" + (ir[0] || sr[0] || "NO DATA") + ")", "bad");
+  }
+  await cmd("1081", 4000).catch(() => []);
+  setKwp(true);
+  show("kMsg", "KWP2000 bağlandı (" + hdr + ")", "ok");
+  return true;
+}
+
+async function kwpScanAbs() {
+  for (const hdr of ["8128F1", "C128F1", "8129F1", "8120F1"]) {
+    $("kHeader").value = hdr;
+    $("kProto").value = "5";
+    if (await kwpConnect(hdr, "5")) return;
+  }
+  show("kMsg", "Hiçbir ABS adresinden cevap alınamadı. SW3 Pin 8 (Anahtar 3) veya Pin 12 (Anahtar 4) deneyin.", "bad");
+}
+
+async function kwpIdent() {
+  const r = await cmd("1A80", 6000);
+  if (failed(r)) return show("kMsg", "Kimlik alınamadı: " + r[0], "bad");
+  const b = bytesOf(r);
+  const txt = String.fromCharCode(...b.slice(2).filter((c) => c >= 0x20 && c < 0x7F)).trim();
+  $("kIdentOut").textContent = (txt ? txt + " · " : "") + b.map((x) => x.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  show("kMsg", "ECU kimliği okundu", "ok");
+}
+
+async function kwpDtc() {
+  let r = await cmd("1800FF00", 8000);
+  if (failed(r)) r = await cmd("1802FF00", 8000);
+  const err = failed(r);
+  if (err) return show("kMsg", err, "bad");
+  const b = bytesOf(r);
+  const i = b.indexOf(0x58);
+  if (i < 0) return show("kMsg", "Beklenmeyen cevap: " + r.join(" "), "bad");
+  const cnt = b[i + 1] ?? 0;
+  const tb = $("kTable").tBodies[0];
+  tb.innerHTML = "";
+  let pos = i + 2, shown = 0;
+  while (pos + 2 < b.length && shown < (cnt || 64)) {
+    const code = dtcName(b[pos], b[pos + 1]);
+    const st = b[pos + 2];
+    pos += 3;
+    if (code === "P0000") continue;
+    recordDtc("KWP", code, "0x" + st.toString(16).toUpperCase().padStart(2, "0"));
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = code;
+    tr.insertCell().textContent = "0x" + st.toString(16).toUpperCase().padStart(2, "0");
+    tr.insertCell().textContent = DTC_DESC[code] || "–";
+    shown++;
+  }
+  $("kTable").hidden = !shown;
+  show("kMsg", shown ? shown + " arıza kodu okundu" : "Kayıtlı arıza kodu yok", shown ? "" : "ok");
+}
+
+async function kwpClear() {
+  if (!confirm("KWP2000 modülünün arıza kodları silinecek. Devam edilsin mi?")) return;
+  let r = await cmd("14FF00", 8000);
+  if (failed(r)) r = await cmd("140000", 8000);
+  const err = failed(r);
+  if (err) return show("kMsg", err, "bad");
+  $("kTable").hidden = true;
+  show("kMsg", "Arıza kodları silindi", "ok");
+}
+
+async function kwpLocalRead() {
+  const id = $("kDid").value.trim().toUpperCase();
+  if (!/^[0-9A-F]{2}$/.test(id)) throw new Error("Veri ID 2 hane hex olmalı (ör. 01)");
+  const r = await cmd("21" + id, 6000);
+  const err = failed(r);
+  if (err) return show("kMsg", err, "bad");
+  const data = bytesOf(r).slice(2);
+  tiles("kTiles", data.map((v, idx) => ["Bayt " + (idx + 1), v, "0x" + v.toString(16).toUpperCase().padStart(2, "0")]));
+  show("kMsg", "KWP2000 servis 21 " + id + " okundu", "ok");
+}
+
+$("kConnect").onclick = () => guard(() => kwpConnect(), "kMsg");
+$("kScan").onclick = () => guard(kwpScanAbs, "kMsg");
+$("kIdent").onclick = () => guard(kwpIdent, "kMsg");
+$("kDtc").onclick = () => guard(kwpDtc, "kMsg");
+$("kClear").onclick = () => guard(kwpClear, "kMsg");
+$("kLocalRead").onclick = () => guard(kwpLocalRead, "kMsg");
+
+/* ---------- CAN / UDS Modüller ---------- */
+
+const UDS_MODULES = [
+  ["7E0", "7E8", "Motor (ECM)"],
+  ["7E1", "7E9", "Şanzıman (TCM)"],
+  ["760", "768", "ABS / ESP"],
+  ["726", "72E", "Gövde (BCM)"],
+  ["720", "728", "Gösterge (IPC)"],
+  ["737", "73F", "Airbag (RCM)"],
+  ["730", "738", "Direksiyon (EPS)"],
+  ["7D0", "7D8", "Medya (APIM)"],
+  ["7A0", "7A8", "Klima (HVAC)"],
+];
+
+async function udsPrep() {
+  const tx = $("uTx").value.trim().toUpperCase();
+  const rxId = $("uRx").value.trim().toUpperCase();
+  const cea = $("uCea").value.trim().toUpperCase();
+  if (!/^[0-9A-F]{3,8}$/.test(tx) || !/^[0-9A-F]{3,8}$/.test(rxId)) throw new Error("TX/RX ID geçerli hex olmalı");
+  await cmd($("uBus").value);
+  await cmd("ATSH" + tx);
+  await cmd("ATCRA" + rxId);
+  if (cea && /^[0-9A-F]{2}$/.test(cea)) await cmd("ATCEA" + cea);
+  else await cmd("ATCEA");
+}
+
+async function udsScan() {
+  await cmd($("uBus").value);
+  await cmd("ATST19");
+  await cmd("ATCEA");
+  $("uList").innerHTML = "";
+  let found = 0;
+  show("uMsg", "CAN hattı taranıyor…");
+  for (const [tx, rxId, name] of UDS_MODULES) {
+    await cmd("ATSH" + tx);
+    await cmd("ATCRA" + rxId);
+    const r = await cmd("1001", 1000).catch(() => ["NO DATA"]);
+    const b = bytesOf(r);
+    if (b[0] === 0x50 || b[0] === 0x7F) {
+      found++;
+      const btn = document.createElement("button");
+      btn.className = "pill";
+      btn.textContent = `${tx} · ${name}`;
+      btn.onclick = () => {
+        for (const p of $("uList").children) p.classList.remove("sel");
+        btn.classList.add("sel");
+        $("uTx").value = tx;
+        $("uRx").value = rxId;
+      };
+      $("uList").appendChild(btn);
+    }
+  }
+  await cmd("ATST32");
+  show("uMsg", found ? found + " modül bulundu" : "Cevap veren modül bulunamadı", found ? "ok" : "bad");
+}
+
+async function udsDtc() {
+  await udsPrep();
+  const r = await cmd("1902FF", 8000);
+  const err = failed(r);
+  if (err) return show("uMsg", err, "bad");
+  const b = bytesOf(r);
+  const i = b.indexOf(0x59);
+  if (i < 0) return show("uMsg", "Beklenmeyen cevap: " + r.join(" "), "bad");
+  const tb = $("uTable").tBodies[0];
+  tb.innerHTML = "";
+  let count = 0;
+  for (let p = i + 3; p + 3 < b.length; p += 4) {
+    const code = dtcName(b[p], b[p + 1]);
+    const st = b[p + 3];
+    recordDtc("UDS(" + $("uTx").value + ")", code, "0x" + st.toString(16).toUpperCase().padStart(2, "0"));
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = code;
+    tr.insertCell().textContent = "0x" + st.toString(16).toUpperCase().padStart(2, "0");
+    tr.insertCell().textContent = DTC_DESC[code] || "–";
+    count++;
+  }
+  $("uTable").hidden = !count;
+  show("uMsg", count ? count + " UDS arıza kodu" : "Kayıtlı UDS arıza kodu yok", count ? "" : "ok");
+}
+
+async function udsClear() {
+  if (!confirm("Seçili CAN modülünün arıza kodları silinecek. Devam edilsin mi?")) return;
+  await udsPrep();
+  const r = await cmd("14FFFFFF", 8000);
+  const err = failed(r);
+  if (err) return show("uMsg", err, "bad");
+  $("uTable").hidden = true;
+  show("uMsg", "UDS arıza kodları silindi", "ok");
+}
+
+async function udsReadDid(didOverride) {
+  const did = (didOverride || $("uDid").value).trim().toUpperCase();
+  if (!/^[0-9A-F]{4}$/.test(did)) throw new Error("DID 4 hane hex olmalı (ör. F190)");
+  $("uDid").value = did;
+  await udsPrep();
+  const r = await cmd("22" + did, 6000);
+  const err = failed(r);
+  if (err) return show("uMsg", err, "bad");
+  const data = bytesOf(r).slice(3);
+  const txt = String.fromCharCode(...data.filter((c) => c >= 0x20 && c < 0x7F)).trim();
+  const hex = data.map((x) => x.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  show("uMsg", `DID ${did}: ${hex}` + (txt ? ` ("${txt}")` : ""), "ok");
+}
+
+async function udsWriteDid() {
+  const did = $("uDid").value.trim().toUpperCase();
+  const data = $("uWriteHex").value.replace(/\s+/g, "").toUpperCase();
+  if (!/^[0-9A-F]{4}$/.test(did)) throw new Error("DID 4 hane hex olmalı");
+  if (!data || data.length % 2 !== 0 || !/^[0-9A-F]+$/.test(data)) throw new Error("Yazılacak veri çift sayıda hex karakter olmalı");
+  if (!confirm(`DİKKAT: Modül ${$("uTx").value} üzerindeki DID ${did} değerine "${data}" yazılacak. Devam edilsin mi?`)) return;
+  await udsPrep();
+  const r = await cmd("2E" + did + data, 8000);
+  const err = failed(r);
+  if (err) return show("uMsg", err, "bad");
+  show("uMsg", "DID yazma cevabı: " + r.join(" "), "ok");
+}
+
+$("uScan").onclick = () => guard(udsScan, "uMsg");
+$("uDtc").onclick = () => guard(udsDtc, "uMsg");
+$("uClear").onclick = () => guard(udsClear, "uMsg");
+$("uExt").onclick = () => guard(async () => { await udsPrep(); const r = await cmd("1003"); show("uMsg", "Oturum: " + r.join(" "), failed(r) ? "bad" : "ok"); }, "uMsg");
+$("uReadDid").onclick = () => guard(() => udsReadDid(), "uMsg");
+$("uWriteDid").onclick = () => guard(udsWriteDid, "uMsg");
+for (const b of document.querySelectorAll(".qdid")) {
+  b.onclick = () => guard(() => udsReadDid(b.dataset.did), "uMsg");
+}
+
+/* ---------- VAG KW1281 ---------- */
+
+let vagOn = false;
+let grpTimer = null;
+
+function setVag(on) {
+  vagOn = on;
+  for (const id of ["vDtc", "vClear", "vEnd", "vGrp", "vGrpLive", "vLoginBtn", "vRecodeBtn", "vAdpRead", "vAdpTest", "vAdpSave"]) {
+    $(id).disabled = !on;
+  }
+  if (!on) { $("vIdent").textContent = ""; $("vTiles").innerHTML = ""; }
+}
+
+async function vagConnect() {
+  const addr = $("vAddr").value;
+  show("vMsg", "Modül " + addr + " uyandırılıyor (5 baud)…");
+  setVag(false);
+  const r = await cmd("VWC" + addr, 20000);
+  if (!r.length || r[0] === "NO RESPONSE") return show("vMsg", "Modül " + addr + " cevap vermedi. Kontak açık mı? Araçta bu modül var mı?", "bad");
+  if (!r[0].startsWith("KW1281")) return show("vMsg", r.join(" "), "bad");
+  setVag(true);
+  $("vIdent").textContent = r.filter((l) => l.startsWith("ID ")).map((l) => l.slice(3)).join(" · ");
+  show("vMsg", "Bağlandı (" + r[0].split(" ")[1] + " baud)", "ok");
+}
+
+function vagCode(hi, lo) {
+  const n = hi * 256 + lo;
+  const p = n >= 16384 && n < 26384 ? "P" + String(n - 16384).padStart(4, "0") : "";
+  return [String(n).padStart(5, "0"), p];
+}
+
+function lostCheck(r) {
+  if (r.includes("CONNECTION LOST") || r.includes("NOT CONNECTED")) {
+    setVag(false);
+    throw new Error("Modül bağlantısı koptu, tekrar bağlanın");
+  }
+}
+
+async function vagDtc() {
+  const r = await cmd("VWD", 10000);
+  lostCheck(r);
+  const tb = $("vTable").tBodies[0];
+  tb.innerHTML = "";
+  let n = 0;
+  for (const l of r) {
+    const m = /^DTC ([0-9A-F]{2})([0-9A-F]{2}) ([0-9A-F]{2})$/.exec(l);
+    if (!m) continue;
+    const [code, p] = vagCode(parseInt(m[1], 16), parseInt(m[2], 16));
+    const st = parseInt(m[3], 16);
+    if (p) recordDtc("VAG", p, "KW1281 " + code);
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = code;
+    tr.insertCell().textContent = p || "–";
+    tr.insertCell().textContent = String(st & 0x7f).padStart(2, "0") + (st & 0x80 ? " · ara sıra (SP)" : "");
+    n++;
+  }
+  $("vTable").hidden = !n;
+  show("vMsg", n ? n + " arıza kodu" : "Kayıtlı arıza kodu yok", n ? "" : "ok");
+}
+
+async function vagClear() {
+  if (!confirm("Bu modülün arıza kodları silinecek. Devam edilsin mi?")) return;
+  const r = await cmd("VWX", 10000);
+  lostCheck(r);
+  show("vMsg", "Arıza kodları silindi", "ok");
+  $("vTable").hidden = true;
+}
+
+const F = {
+  1: ["", "dev/dk", (a, b) => 0.2 * a * b],
+  2: ["", "%", (a, b) => a * 0.002 * b],
+  3: ["", "°", (a, b) => 0.002 * a * b],
+  4: ["", "° ÜÖN", (a, b) => (b - 127) * 0.01 * a],
+  5: ["", "°C", (a, b) => a * (b - 100) * 0.1],
+  6: ["", "V", (a, b) => 0.001 * a * b],
+  7: ["", "km/s", (a, b) => 0.01 * a * b],
+  8: ["", "", (a, b) => 0.1 * a * b],
+  10: ["", "", (a, b) => (b ? "SICAK" : "SOĞUK")],
+  11: ["", "", (a, b) => 0.0001 * a * (b - 128) + 1],
+  12: ["", "Ω", (a, b) => 0.001 * a * b],
+  14: ["", "bar", (a, b) => 0.005 * a * b],
+  15: ["", "ms", (a, b) => 0.01 * a * b],
+  16: ["", "bit", (a, b) => (b & a).toString(2).padStart(8, "0")],
+  18: ["", "mbar", (a, b) => 0.04 * a * b],
+  20: ["", "%", (a, b) => a * (b - 128) / 128],
+  21: ["", "V", (a, b) => 0.001 * a * b],
+  22: ["", "ms", (a, b) => 0.001 * a * b],
+  23: ["", "%", (a, b) => b / 256 * a],
+  25: ["", "g/s", (a, b) => b * 1.421 + a / 182],
+  26: ["", "°C", (a, b) => b - a],
+  31: ["", "°C", (a, b) => b / 2560 * a],
+  33: ["", "%", (a, b) => (a ? 100 * b / a : 100 * b)],
+  35: ["", "l/s", (a, b) => 0.01 * a * b],
+  36: ["", "km", (a, b) => a * 2560 + b * 10],
+};
+
+function fmt(v) {
+  if (typeof v !== "number") return v;
+  const r = Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2;
+  return v.toFixed(r);
+}
+
+async function vagGroup() {
+  const g = Math.max(0, Math.min(255, parseInt($("vGroup").value, 10) || 0));
+  const r = await cmd("VWG" + g.toString(16).toUpperCase().padStart(2, "0"), 8000);
+  lostCheck(r);
+  const line = r.find((l) => l.startsWith("GRP "));
+  if (!line) { $("vTiles").innerHTML = ""; return show("vMsg", "Grup " + g + " bu modülde yok", "bad"); }
+  const b = line.split(" ").slice(2).map((h) => parseInt(h, 16));
+  const items = [];
+  for (let i = 0; i + 2 < b.length; i += 3) {
+    const [f, a, c] = [b[i], b[i + 1], b[i + 2]];
+    const def = F[f];
+    items.push(def ? ["Değer " + (i / 3 + 1), fmt(def[2](a, c)), def[1]]
+                   : ["Değer " + (i / 3 + 1) + " (formül " + f + ")", a + " / " + c, "ham"]);
+  }
+  tiles("vTiles", items);
+  show("vMsg", "Ölçüm grubu " + g, "ok");
+}
+
+$("vGrpLive").onchange = () => {
+  if (!$("vGrpLive").checked) { clearTimeout(grpTimer); grpTimer = null; return; }
+  const loop = async () => {
+    try { await vagGroup(); } catch (e) { stopLive(); return show("vMsg", e.message, "bad"); }
+    if ($("vGrpLive").checked) grpTimer = setTimeout(loop, 250);
+  };
+  loop();
+};
+
+function reqInt(id, min, max, label) {
+  const s = $(id).value.trim();
+  if (!/^\d+$/.test(s)) throw new Error(label + " geçerli bir sayı olmalı");
+  const v = parseInt(s, 10);
+  if (v < min || v > max) throw new Error(label + " " + min + "–" + max + " arasında olmalı");
+  return v;
+}
+function hex4(v) { return v.toString(16).toUpperCase().padStart(4, "0"); }
+function hex2(v) { return v.toString(16).toUpperCase().padStart(2, "0"); }
+function wscHex() {
+  const s = $("vWsc").value.trim();
+  const v = /^\d+$/.test(s) ? Math.min(65535, parseInt(s, 10)) : 1234;
+  return hex4(v);
+}
+
+$("vPreset").onchange = () => {
+  const p = $("vPreset").value;
+  if (!p) return;
+  const parts = p.split(":");
+  if (parts[0] === "login") $("vLoginPin").value = parts[1];
+  else if (parts[0] === "adp") { $("vAdpCh").value = parseInt(parts[1], 10); $("vAdpVal").value = parseInt(parts[2], 10); }
+  $("vPreset").value = "";
+};
+
+async function vagLogin() {
+  const pin = hex4(reqInt("vLoginPin", 0, 65535, "Login PIN"));
+  const r = await cmd("VWL " + pin + wscHex(), 8000);
+  lostCheck(r);
+  if (!r.includes("OK")) return show("vMsg", "Login reddedildi (" + (r[0] || "?") + ")", "bad");
+  show("vMsg", "Login kabul edildi", "ok");
+}
+
+async function vagRecode() {
+  const val = reqInt("vCoding", 0, 32767, "Soft Coding");
+  if (!confirm("Modül kodlaması " + val + " olarak değiştirilecek. Devam edilsin mi?")) return;
+  const r = await cmd("VWR " + hex4(val) + wscHex(), 8000);
+  lostCheck(r);
+  const ids = r.filter((l) => l.startsWith("ID ")).map((l) => l.slice(3));
+  if (ids.length) $("vIdent").textContent = ids.join(" · ");
+  if (!r.includes("OK")) return show("vMsg", "Kodlama reddedildi (" + (r[0] || "?") + ")", "bad");
+  show("vMsg", "Kodlama yazıldı: " + val, "ok");
+}
+
+async function vagAdapt(mode) {
+  const chNum = reqInt("vAdpCh", 0, 255, "Kanal");
+  const valNum = mode === "R" ? 0 : reqInt("vAdpVal", 0, 65535, "Değer");
+  const ch = hex2(chNum);
+  const val = hex4(valNum);
+  if (mode === "S" && !confirm("Kanal " + chNum + " değeri " + valNum + " olarak kalıcı kaydedilecek. Devam edilsin mi?")) return;
+  const c = mode === "R" ? "VWAR " + ch : "VWA" + mode + " " + ch + " " + val + (mode === "S" ? wscHex() : "");
+  const r = await cmd(c, 8000);
+  lostCheck(r);
+  const adp = r.find((l) => l.startsWith("ADP "));
+  if (adp) {
+    const parts = adp.split(" ");
+    const v = parseInt(parts[2], 16);
+    $("vAdpVal").value = v;
+    show("vMsg", "Kanal " + parseInt(parts[1], 16) + " = " + v, "ok");
+  } else if (r.includes("OK")) {
+    show("vMsg", "Adaptasyon tamam", "ok");
+  } else {
+    show("vMsg", "Adaptasyon reddedildi (" + (r[0] || "?") + ")", "bad");
+  }
+}
+
+/* ---------- Interactive Terminal ---------- */
+const termHist = [];
+let termIdx = 0;
+
+async function sendTerm(raw) {
+  const c = (raw !== undefined ? raw : $("termIn").value).trim();
+  if (!c) return;
+  if (raw === undefined) {
+    termHist.push(c);
+    termIdx = termHist.length;
+    $("termIn").value = "";
+  }
+  await cmd(c, 12000);
+}
+
+$("termSend").onclick = () => guard(() => sendTerm(), "oMsg");
+$("termClear").onclick = () => { $("log").textContent = ""; };
+$("termIn").onkeydown = (ev) => {
+  if (ev.key === "Enter") { ev.preventDefault(); guard(() => sendTerm(), "oMsg"); }
+  else if (ev.key === "ArrowUp" && termIdx > 0) { $("termIn").value = termHist[--termIdx]; }
+  else if (ev.key === "ArrowDown") { termIdx = Math.min(termHist.length, termIdx + 1); $("termIn").value = termHist[termIdx] || ""; }
+};
+for (const b of document.querySelectorAll(".qcmd")) {
+  b.onclick = () => guard(() => sendTerm(b.dataset.cmd), "oMsg");
+}
+
+$("vLoginBtn").onclick = () => guard(vagLogin, "vMsg");
+$("vRecodeBtn").onclick = () => guard(vagRecode, "vMsg");
+$("vAdpRead").onclick = () => guard(() => vagAdapt("R"), "vMsg");
+$("vAdpTest").onclick = () => guard(() => vagAdapt("T"), "vMsg");
+$("vAdpSave").onclick = () => guard(() => vagAdapt("S"), "vMsg");
+$("vConnect").onclick = () => guard(vagConnect, "vMsg");
+$("vDtc").onclick = () => guard(vagDtc, "vMsg");
+$("vClear").onclick = () => guard(vagClear, "vMsg");
+$("vGrp").onclick = () => guard(vagGroup, "vMsg");
+$("vEnd").onclick = () => guard(async () => { await cmd("VWE"); setVag(false); show("vMsg", "Modül kapatıldı", ""); }, "vMsg");
+
+const savedProf = localStorage.getItem("uniobd_profile");
+if (savedProf && PROFILES[savedProf]) { $("vProfile").value = savedProf; applyProfile(savedProf, false); }
+setStatus("Bağlı değil", "");
+</script>
+</body>
+</html>

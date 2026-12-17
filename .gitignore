@@ -1,0 +1,14 @@
+hardware_backup_*/
+firmware/.pio/
+firmware/build-host/
+**/__pycache__/
+*.pyc
+.claude/
+.vscode/
+hardware/kicad/*-backups/
+hardware/kicad/*.lck
+hardware/kicad/*.kicad_pcb-bak
+hardware/kicad/*.kicad_sch-bak
+hardware/kicad/*.dsn
+hardware/kicad/*.ses
+hardware/kicad/fp-info-cache

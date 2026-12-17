@@ -1,0 +1,6 @@
+(version 1)
+(rule "single thermal spoke ok"
+  (constraint min_resolved_spokes 1))
+(rule "auto-reset neckdown"
+  (condition "A.NetName == '/RTS' || A.NetName == '/DTR'")
+  (constraint track_width (min 0.1mm)))

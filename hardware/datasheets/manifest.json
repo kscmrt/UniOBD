@@ -1,0 +1,846 @@
+{
+  "schematic": "hardware\\kicad\\obd_adapter.kicad_sch",
+  "last_sync": "2026-12-15T14:27:15.807239+00:00",
+  "parts": {
+    "CL31A106KBHNNNE": {
+      "file": "CL31A106KBHNNNE_10uF_\u00b110%_50V_Ceramic_Capacitor_X5R_1206.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "10uF \u00b110% 50V Ceramic Capacitor X5R 1206",
+      "value": "10uF/50V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13585",
+      "downloaded_date": "2026-12-15T14:25:46.268104+00:00",
+      "source": "lcsc",
+      "lcsc": "C13585",
+      "status": "ok",
+      "references": [
+        "C1"
+      ],
+      "size_bytes": 7856403,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CC0603KRX7R9BB104": {
+      "file": "CC0603KRX7R9BB104_100nF_\u00b110%_50V_Ceramic_Capacitor_X7R_0603.pdf",
+      "manufacturer": "YAGEO",
+      "description": "100nF \u00b110% 50V Ceramic Capacitor X7R 0603",
+      "value": "100nF/50V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663",
+      "downloaded_date": "2026-12-15T14:25:49.515955+00:00",
+      "source": "lcsc",
+      "lcsc": "C14663",
+      "status": "ok",
+      "references": [
+        "C2",
+        "C3",
+        "C17",
+        "C60",
+        "C8",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C16",
+        "C21",
+        "C31",
+        "C30"
+      ],
+      "size_bytes": 1131214,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CL10A105KB8NNNC": {
+      "file": "CL10A105KB8NNNC_1uF_\u00b110%_50V_Ceramic_Capacitor_X5R_0603.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "1uF \u00b110% 50V Ceramic Capacitor X5R 0603",
+      "value": "1uF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15849",
+      "downloaded_date": "2026-12-15T14:25:51.717295+00:00",
+      "source": "lcsc",
+      "lcsc": "C15849",
+      "status": "ok",
+      "references": [
+        "C22"
+      ],
+      "size_bytes": 7856403,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CL21A226MAQNNNE": {
+      "file": "CL21A226MAQNNNE_22uF_\u00b120%_25V_Ceramic_Capacitor_X5R_0805.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "22uF \u00b120% 25V Ceramic Capacitor X5R 0805",
+      "value": "22uF/10V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783",
+      "downloaded_date": "2026-12-15T14:25:54.107294+00:00",
+      "source": "lcsc",
+      "lcsc": "C45783",
+      "status": "ok",
+      "references": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "size_bytes": 7856403,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CL21A106KAYNNNE": {
+      "file": "CL21A106KAYNNNE_10uF_\u00b110%_25V_Ceramic_Capacitor_X5R_0805.pdf",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "description": "10uF \u00b110% 25V Ceramic Capacitor X5R 0805",
+      "value": "10uF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850",
+      "downloaded_date": "2026-12-15T14:25:56.531331+00:00",
+      "source": "lcsc",
+      "lcsc": "C15850",
+      "status": "ok",
+      "references": [
+        "C6",
+        "C20",
+        "C61"
+      ],
+      "size_bytes": 7856403,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "SS34": {
+      "manufacturer": "",
+      "description": "",
+      "value": "SS34",
+      "references": [
+        "D1",
+        "D4"
+      ],
+      "status": "failed",
+      "error": "No datasheet URL or all download methods failed",
+      "last_attempt": "2026-12-15T14:25:58.857288+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "1N4148WS": {
+      "file": "1N4148WS_Diode_Independent_100V_150mA_Surface_Mount_SOD-323.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Diode Independent 100V 150mA Surface Mount SOD-323",
+      "value": "1N4148WS",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/460cf88f750c4519b4ed435068ee729e.pdf?productCode=C2128",
+      "downloaded_date": "2026-12-15T14:26:00.302269+00:00",
+      "source": "lcsc",
+      "lcsc": "C2128",
+      "status": "ok",
+      "references": [
+        "D10",
+        "D11",
+        "D12",
+        "D60"
+      ],
+      "size_bytes": 774532,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)"
+    },
+    "SMBJ22A": {
+      "file": "SMBJ22A_35.5VC_Clamp_16.9A@10_1000us_Ipp_TVS_DIODE_DO-214AA.pdf",
+      "manufacturer": "Littelfuse",
+      "description": "35.5VC Clamp 16.9A@10/1000us Ipp TVS DIODE DO-214AA",
+      "value": "SMBJ22A",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4ab84a227fae39f9eac85241b8264ead.pdf?productCode=C224015",
+      "downloaded_date": "2026-12-15T14:26:02.310215+00:00",
+      "source": "lcsc",
+      "lcsc": "C224015",
+      "status": "ok",
+      "references": [
+        "D2"
+      ],
+      "size_bytes": 947504,
+      "verification": "unverified"
+    },
+    "19-217/GHC-YR1S2/3T": {
+      "file": "KT-0603R_Red_645nm_LED_Indication_-_Discrete_2.4V_0603.pdf",
+      "manufacturer": "Hubei KENTO Elec",
+      "description": "Red 645nm LED Indication - Discrete 2.4V 0603",
+      "value": "LED",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286",
+      "downloaded_date": "2026-12-15T14:26:04.106895+00:00",
+      "source": "lcsc",
+      "lcsc": "C2286",
+      "status": "ok",
+      "references": [
+        "D20"
+      ],
+      "size_bytes": 610865,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "USBLC6-2SC6": {
+      "file": "USBLC6-2SC6_15VC_Clamp_ESD_DIODE_SOT-23-6.pdf",
+      "manufacturer": "UMW",
+      "description": "15VC Clamp ESD DIODE SOT-23-6",
+      "value": "USBLC6-2SC6",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/cb339b3dae40ca0f3986b4e9f6690755.pdf?productCode=C2687116",
+      "downloaded_date": "2026-12-15T14:26:05.887389+00:00",
+      "source": "lcsc",
+      "lcsc": "C2687116",
+      "status": "ok",
+      "references": [
+        "D21"
+      ],
+      "size_bytes": 229314,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/5 keywords)"
+    },
+    "BAT54S": {
+      "file": "BAT54S_215_Diode_Array_1_Pair_Series_Connection_30V_200mA_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "Nexperia",
+      "description": "Diode Array 1 Pair Series Connection 30V 200mA Surface Mount SOT-23",
+      "value": "BAT54S",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/3fa70e0d1f2c320a83604c0e0e47ce24.pdf?productCode=C47546",
+      "downloaded_date": "2026-12-15T14:26:07.648104+00:00",
+      "source": "lcsc",
+      "lcsc": "C47546",
+      "status": "ok",
+      "references": [
+        "D5"
+      ],
+      "size_bytes": 212253,
+      "verification": "verified"
+    },
+    "PESD1CAN-UX": {
+      "file": "PESD1CAN-UX-MS_40VC_45VC_Clamp_5A_Ipp_ESD_DIODE_SOT-323.pdf",
+      "manufacturer": "MSKSEMI",
+      "description": "40VC 45VC Clamp 5A Ipp ESD DIODE SOT-323",
+      "value": "PESD1CAN",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/a10cd382f5d498c6835f04725139601d.pdf?productCode=C20627219",
+      "downloaded_date": "2026-12-15T14:26:09.471514+00:00",
+      "source": "lcsc",
+      "lcsc": "C20627219",
+      "status": "ok",
+      "references": [
+        "D6",
+        "D7",
+        "D8",
+        "D61"
+      ],
+      "size_bytes": 703863,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)"
+    },
+    "SMD1812P050TF/60": {
+      "file": "SMD1812P050TF_60_Polymeric_PTC_Resettable_Fuse_60V_500mA_Surface_Mount_1812.pdf",
+      "manufacturer": "PTTC(Polytronics Tech)",
+      "description": "Polymeric PTC Resettable Fuse 60V 500mA Surface Mount 1812",
+      "value": "500mA/60V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/1e78f29ec4aaea80452f6b7dc6f27314.pdf?productCode=C462518",
+      "downloaded_date": "2026-12-15T14:26:11.355089+00:00",
+      "source": "lcsc",
+      "lcsc": "C462518",
+      "status": "ok",
+      "references": [
+        "F1"
+      ],
+      "size_bytes": 470176,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/8 keywords)"
+    },
+    "TYPE-C-31-M-12": {
+      "file": "TYPE-C-31-M-12_USB-C_(USB_TYPE-C)_Receptacle_Connector_16_Position_Surface_Mount.pdf",
+      "manufacturer": "Korean Hroparts Elec",
+      "description": "USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount",
+      "value": "USB-C",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+      "downloaded_date": "2026-12-15T14:26:13.102444+00:00",
+      "source": "lcsc",
+      "lcsc": "C165948",
+      "status": "ok",
+      "references": [
+        "J1"
+      ],
+      "size_bytes": 118176,
+      "verification": "unverified"
+    },
+    "PinHeader_2x08_P2.54mm": {
+      "manufacturer": "",
+      "description": "",
+      "value": "OBD (pigtail)",
+      "references": [
+        "J2"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'PinHeader_2x08_P2.54mm'",
+      "last_attempt": "2026-12-15T14:26:14.762056+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "SRN6045-100M": {
+      "file": "SRN6045-100M_10uH_2.5A_3A_58.6m\u03a9_\u00b120%_SMD_6x6mm_Power_Inductors_ROHS.pdf",
+      "manufacturer": "BOURNS",
+      "description": "10uH 2.5A 3A 58.6m\u03a9 \u00b120% SMD,6x6mm Power Inductors ROHS",
+      "value": "10uH",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/fba2f1abcc08be9b6f21b638e2066164.pdf?productCode=C476261",
+      "downloaded_date": "2026-12-15T14:26:15.954151+00:00",
+      "source": "lcsc",
+      "lcsc": "C476261",
+      "status": "ok",
+      "references": [
+        "L1"
+      ],
+      "size_bytes": 465439,
+      "verification": "unverified"
+    },
+    "UMH3N": {
+      "file": "UMH3N_Pre-Biased_Bipolar_Transistor_(BJT)_50V_100mA_150mW_Surface_Mount_SOT-363.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Pre-Biased Bipolar Transistor (BJT) 50V 100mA 150mW Surface Mount SOT-363",
+      "value": "UMH3N",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/ae0827ce14884b4ab63bff375c03489b.pdf?productCode=C62892",
+      "downloaded_date": "2026-12-15T14:26:19.172393+00:00",
+      "source": "lcsc",
+      "lcsc": "C62892",
+      "status": "ok",
+      "references": [
+        "Q3"
+      ],
+      "size_bytes": 1755971,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/11 keywords)"
+    },
+    "AO3401A": {
+      "file": "AO3401A_30V_4A_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "AOS",
+      "description": "30V 4A Surface Mount SOT-23",
+      "value": "AO3401A",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
+      "downloaded_date": "2026-12-15T14:26:21.105560+00:00",
+      "source": "lcsc",
+      "lcsc": "C15127",
+      "status": "ok",
+      "references": [
+        "Q5",
+        "Q7"
+      ],
+      "size_bytes": 326568,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/4 keywords)"
+    },
+    "2N7002": {
+      "file": "2N7002_N-Channel_60V_115mA_0.225W_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "JSCJ",
+      "description": "N-Channel 60V 115mA 0.225W Surface Mount SOT-23",
+      "value": "2N7002",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+      "downloaded_date": "2026-12-15T14:26:22.920393+00:00",
+      "source": "lcsc",
+      "lcsc": "C8545",
+      "status": "ok",
+      "references": [
+        "Q6",
+        "Q8",
+        "Q1",
+        "Q2",
+        "Q60",
+        "Q62",
+        "Q63"
+      ],
+      "size_bytes": 1575038,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)"
+    },
+    "MMBT3906": {
+      "file": "MMBT3906_2A(RANGE_100-300)_Bipolar_(BJT)_Transistor_PNP_40V_0.2A_300MHz_0.2W_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Bipolar (BJT) Transistor PNP 40V 0.2A 300MHz 0.2W Surface Mount SOT-23",
+      "value": "MMBT3906",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/550597da53734df4a72fadeaed7e7aa7.pdf?productCode=C2143",
+      "downloaded_date": "2026-12-15T14:26:24.787306+00:00",
+      "source": "lcsc",
+      "lcsc": "C2143",
+      "status": "ok",
+      "references": [
+        "Q61"
+      ],
+      "size_bytes": 1063793,
+      "verification": "verified"
+    },
+    "MMBT3904": {
+      "file": "MMBT3904(RANGE_100-300)_Bipolar_(BJT)_Transistor_NPN_40V_200mA_300MHz_200mW_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Bipolar (BJT) Transistor NPN 40V 200mA 300MHz 200mW Surface Mount SOT-23",
+      "value": "MMBT3904",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/9335632bcfa83df8351353eab379720e.pdf?productCode=C20526",
+      "downloaded_date": "2026-12-15T14:26:26.902830+00:00",
+      "source": "lcsc",
+      "lcsc": "C20526",
+      "status": "ok",
+      "references": [
+        "Q64"
+      ],
+      "size_bytes": 674831,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/11 keywords)"
+    },
+    "0603WAF1003T5E": {
+      "file": "0603WAF1003T5E_100k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "100k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "100k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25803",
+      "downloaded_date": "2026-12-15T14:26:28.969338+00:00",
+      "source": "lcsc",
+      "lcsc": "C25803",
+      "status": "ok",
+      "references": [
+        "R1",
+        "R4",
+        "R9",
+        "R6",
+        "R8",
+        "R14",
+        "R15",
+        "R31",
+        "R36",
+        "R63",
+        "R66",
+        "R69"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1002T5E": {
+      "file": "0603WAF1002T5E_10k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "10k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "10k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25804",
+      "downloaded_date": "2026-12-15T14:26:30.698021+00:00",
+      "source": "lcsc",
+      "lcsc": "C25804",
+      "status": "ok",
+      "references": [
+        "R10",
+        "R11",
+        "R34",
+        "R40",
+        "R41",
+        "R42",
+        "R64",
+        "R68",
+        "R72",
+        "R73"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF2201T5E": {
+      "file": "0603WAF2201T5E_2.2k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "2.2k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "2.2k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4190",
+      "downloaded_date": "2026-12-15T14:26:32.428256+00:00",
+      "source": "lcsc",
+      "lcsc": "C4190",
+      "status": "ok",
+      "references": [
+        "R12",
+        "R13",
+        "R65"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF4701T5E": {
+      "file": "0603WAF4701T5E_4.7k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "4.7k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "4.7k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23162",
+      "downloaded_date": "2026-12-15T14:26:34.137932+00:00",
+      "source": "lcsc",
+      "lcsc": "C23162",
+      "status": "ok",
+      "references": [
+        "R16",
+        "R17"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF6802T5E": {
+      "file": "0603WAF6802T5E_68k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "68k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "68k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23231",
+      "downloaded_date": "2026-12-15T14:26:35.826435+00:00",
+      "source": "lcsc",
+      "lcsc": "C23231",
+      "status": "ok",
+      "references": [
+        "R2"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF9101T5E": {
+      "file": "0603WAF9101T5E_9.1k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "9.1k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "9.1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23260",
+      "downloaded_date": "2026-12-15T14:26:37.517312+00:00",
+      "source": "lcsc",
+      "lcsc": "C23260",
+      "status": "ok",
+      "references": [
+        "R3"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1001T5E": {
+      "file": "0603WAF1001T5E_1k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C21190",
+      "downloaded_date": "2026-12-15T14:26:39.181970+00:00",
+      "source": "lcsc",
+      "lcsc": "C21190",
+      "status": "ok",
+      "references": [
+        "R30",
+        "R35",
+        "R43"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0805W8F5100T5E": {
+      "file": "0805W8F5100T5E_510\u03a9_\u00b11%_125mW_0805_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "510\u03a9 \u00b11% 125mW 0805 Thick Film Resistor",
+      "value": "510",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17734",
+      "downloaded_date": "2026-12-15T14:26:40.768182+00:00",
+      "source": "lcsc",
+      "lcsc": "C17734",
+      "status": "ok",
+      "references": [
+        "R32",
+        "R37"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF2702T5E": {
+      "file": "0603WAF2702T5E_27k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "27k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "27k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22967",
+      "downloaded_date": "2026-12-15T14:26:42.427798+00:00",
+      "source": "lcsc",
+      "lcsc": "C22967",
+      "status": "ok",
+      "references": [
+        "R33"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF2202T5E": {
+      "file": "0603WAF2202T5E_22k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "22k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "22k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C31850",
+      "downloaded_date": "2026-12-15T14:26:44.053491+00:00",
+      "source": "lcsc",
+      "lcsc": "C31850",
+      "status": "ok",
+      "references": [
+        "R5",
+        "R71"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF5101T5E": {
+      "file": "0603WAF5101T5E_5.1k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "5.1k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "5.1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23186",
+      "downloaded_date": "2026-12-15T14:26:45.687192+00:00",
+      "source": "lcsc",
+      "lcsc": "C23186",
+      "status": "ok",
+      "references": [
+        "R50",
+        "R51"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF2200T5E": {
+      "file": "0603WAF2200T5E_220\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "220\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "220",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22962",
+      "downloaded_date": "2026-12-15T14:26:47.330455+00:00",
+      "source": "lcsc",
+      "lcsc": "C22962",
+      "status": "ok",
+      "references": [
+        "R60"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1201T5E": {
+      "file": "0603WAF1201T5E_1.2k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1.2k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "1.2k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22765",
+      "downloaded_date": "2026-12-15T14:26:49.061403+00:00",
+      "source": "lcsc",
+      "lcsc": "C22765",
+      "status": "ok",
+      "references": [
+        "R61"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1801T5E": {
+      "file": "0603WAF1801T5E_1.8k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1.8k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "1.8k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4177",
+      "downloaded_date": "2026-12-15T14:26:50.829409+00:00",
+      "source": "lcsc",
+      "lcsc": "C4177",
+      "status": "ok",
+      "references": [
+        "R62"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0805W8F220JT5E": {
+      "file": "0805W8F220JT5E_22\u03a9_\u00b11%_125mW_0805_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "22\u03a9 \u00b11% 125mW 0805 Thick Film Resistor",
+      "value": "22",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17561",
+      "downloaded_date": "2026-12-15T14:26:52.588070+00:00",
+      "source": "lcsc",
+      "lcsc": "C17561",
+      "status": "ok",
+      "references": [
+        "R67",
+        "R70"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF4702T5E": {
+      "file": "0603WAF4702T5E_47k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "47k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "47k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25819",
+      "downloaded_date": "2026-12-15T14:26:54.327306+00:00",
+      "source": "lcsc",
+      "lcsc": "C25819",
+      "status": "ok",
+      "references": [
+        "R7"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "TS-1187A": {
+      "file": "TS-1187A-B-A-B_Tactile_Switch_SPST_160gf_1.5mm_5.1mm_x_5.1mm_Surface_Mount.pdf",
+      "manufacturer": "XKB Connection",
+      "description": "Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount",
+      "value": "RESET",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+      "downloaded_date": "2026-12-15T14:26:56.069574+00:00",
+      "source": "lcsc",
+      "lcsc": "C318884",
+      "status": "ok",
+      "references": [
+        "SW1",
+        "SW2"
+      ],
+      "size_bytes": 805305,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/9 keywords)"
+    },
+    "2.54-4P TPGT": {
+      "file": "2.54-4P_TPGT_Dip_Switch_SPST_4_Position_Surface_Mount_Slide_Rocked_25mA_24V.pdf",
+      "manufacturer": "SHOU HAN",
+      "description": "Dip Switch SPST 4 Position Surface Mount Slide, Rocked 25mA 24V",
+      "value": "K PIN 1/3/8/12",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/13083d1d42f4979215b0638711d999c9.pdf?productCode=C6331176",
+      "downloaded_date": "2026-12-15T14:26:58.242652+00:00",
+      "source": "lcsc",
+      "lcsc": "C6331176",
+      "status": "ok",
+      "references": [
+        "SW3"
+      ],
+      "size_bytes": 987510,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/10 keywords)"
+    },
+    "JS202011JCQN": {
+      "file": "JS202011JCQN_Slide_Switch_DPDT_300mA_@_6V_Surface_Mount_Rectangular_Columnar.pdf",
+      "manufacturer": "C&K",
+      "description": "Slide Switch DPDT 300mA @ 6V Surface Mount Rectangular Columnar",
+      "value": "B-CAN NORMAL/TERS",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/facc684708fd3febef29363c3f43748d.pdf?productCode=C221665",
+      "downloaded_date": "2026-12-15T14:27:00.169660+00:00",
+      "source": "lcsc",
+      "lcsc": "C221665",
+      "status": "ok",
+      "references": [
+        "SW4"
+      ],
+      "size_bytes": 2654569,
+      "verification": "unverified"
+    },
+    "LMR51420XDDCR": {
+      "file": "LMR51420XDDCR_-40\u2103~+150\u2103@(TJ)_1_2A_4.5V~36V_40uA_500kHz_600mV~34.2V_Adjustable_Buck.pdf",
+      "manufacturer": "TI",
+      "description": "-40\u2103~+150\u2103@(TJ) 1 2A 4.5V~36V 40uA 500kHz 600mV~34.2V Adjustable Buck Built-in Overcurrent Protection\u3001Light load efficient mode\u3001Cycle-by-cycle current limiting\u3001Hiccup current limiting Step-down type Yes SOT-23-6 DC-DC Converters ROHS",
+      "value": "LMR51420XDDCR",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/5e19be5dd53d60c1459b26475bdff8d3.pdf?productCode=C5246146",
+      "downloaded_date": "2026-12-15T14:27:02.178180+00:00",
+      "source": "lcsc",
+      "lcsc": "C5246146",
+      "status": "ok",
+      "references": [
+        "U1"
+      ],
+      "size_bytes": 2144910,
+      "verification": "unverified"
+    },
+    "AP2112K-3.3TRG1": {
+      "file": "AP2112K-3.3TRG1_-40\u2103~+85\u2103@(Ta)_1_10uA_3.3V_320mV@(600mA)_5.5V_600mA_75dB@(1kHz)_Fixed_Over.pdf",
+      "manufacturer": "TECH PUBLIC",
+      "description": "-40\u2103~+85\u2103@(Ta) 1 10uA 3.3V 320mV@(600mA) 5.5V 600mA 75dB@(1kHz) Fixed Over Temperature Protection Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "value": "AP2112K-3.3",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/6334215d19505e864d16d9e12e383172.pdf?productCode=C23380830",
+      "downloaded_date": "2026-12-15T14:27:04.044177+00:00",
+      "source": "lcsc",
+      "lcsc": "C23380830",
+      "status": "ok",
+      "references": [
+        "U2"
+      ],
+      "size_bytes": 3561028,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/22 keywords)"
+    },
+    "TJA1051T/3/1J": {
+      "manufacturer": "",
+      "description": "",
+      "value": "TJA1051T/3",
+      "references": [
+        "U3",
+        "U4"
+      ],
+      "status": "failed",
+      "error": "No datasheet URL or all download methods failed",
+      "last_attempt": "2026-12-15T14:27:06.012847+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "TJA1055T/3/1J": {
+      "manufacturer": "",
+      "description": "",
+      "value": "TJA1055T/3",
+      "references": [
+        "U5"
+      ],
+      "status": "failed",
+      "error": "No datasheet URL or all download methods failed",
+      "last_attempt": "2026-12-15T14:27:07.884843+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "ESP32-WROOM-32E-N4": {
+      "file": "ESP32-WROOM-32E-N4_-40\u2103~+85\u2103_-98dBm_112mA_2.4GHz_20dBm_239mA_3V~3.6V_Bluetooth4.2.pdf",
+      "manufacturer": "ESPRESSIF",
+      "description": "-40\u2103~+85\u2103 -98dBm 112mA 2.4GHz 20dBm 239mA 3V~3.6V Bluetooth4.2 ESP32-D0WD-V3\u3001ESP32-D0WDR2-V3 On-board PCB Antenna UART\u3001SDIO\u3001SPI\u3001I2C\u3001GPIO SMD,25.5x18mm WiFi Modules ROHS",
+      "value": "ESP32-WROOM-32E-N4",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/d5deb62e2fbb5c62d76522c63d752c06.pdf?productCode=C701341",
+      "downloaded_date": "2026-12-15T14:27:09.660541+00:00",
+      "source": "lcsc",
+      "lcsc": "C701341",
+      "status": "ok",
+      "references": [
+        "U6"
+      ],
+      "size_bytes": 1665456,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/21 keywords)"
+    },
+    "CH340C": {
+      "file": "CH340C_-20\u2103~+70\u2103_2Mbps_3.3V\u30015V_50uA_7mA_Transceiver_USB_2.0_SOP-16_USB_Converters_ROHS.pdf",
+      "manufacturer": "WCH",
+      "description": "-20\u2103~+70\u2103 2Mbps 3.3V\u30015V 50uA 7mA Transceiver USB 2.0 SOP-16 USB Converters ROHS",
+      "value": "CH340C",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/e2f14e51aaa60c793f1f0cbc8a5d5faa.pdf?productCode=C84681",
+      "downloaded_date": "2026-12-15T14:27:11.631910+00:00",
+      "source": "lcsc",
+      "lcsc": "C84681",
+      "status": "ok",
+      "references": [
+        "U7"
+      ],
+      "size_bytes": 270922,
+      "verification": "unverified"
+    },
+    "LM317DCYR": {
+      "file": "LM317G_Linear_Voltage_Regulator_IC_Positive_Adjustable_1_Output_2.2A_SOT-223.pdf",
+      "manufacturer": "UMW",
+      "description": "Linear Voltage Regulator IC Positive Adjustable 1 Output 2.2A SOT-223",
+      "value": "LM317",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/df645f908bdd6af30a8b50098df7566f.pdf?productCode=C347367",
+      "downloaded_date": "2026-12-15T14:27:13.516620+00:00",
+      "source": "lcsc",
+      "lcsc": "C347367",
+      "status": "ok",
+      "references": [
+        "U8"
+      ],
+      "size_bytes": 267571,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/8 keywords)"
+    }
+  }
+}

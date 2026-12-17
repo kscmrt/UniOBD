@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "obd")(type "KiCad")(uri "${KIPRJMOD}/obd.kicad_sym")(options "")(descr "Universal OBD adapter custom symbols"))
+)

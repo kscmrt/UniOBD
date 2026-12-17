@@ -1,0 +1,32 @@
+lcsc,rotation,offset_x,offset_y,note
+C40736,270,0,0,SW3 DIP x4: JLC footprint vertical
+C6331176,0,0,0,SW3 2.54mm DIP x4: verify 0/90 deg orientation in JLC 3D preview
+C221665,0,0,0,SW4 DPDT: same layout (JLC numbers the bottom row 5-7)
+C318884,0,0,0,SW1/SW2 tact: same layout (JLC numbers 4 pads 1-4; KiCad pairs them as 1/2)
+C165948,0,0,-1.5,J1 USB-C: JLC centre is the pad centre, 1.5 mm from the KiCad origin
+C51898099,0,0,0,D1/D4 SS34: pad 1 = K in both
+C224015,0,0,0,D2 SMBJ22A: pad 1 = K in both
+C2128,0,0,0,1N4148WS: pad 1 = K in both
+C462518,0,0,0,F1 polyfuse
+C476261,0,0,0,L1
+C2286,0,0,0,D20 LED: JLC numbers pad 1 = A but its K pad is on the same side as KiCad's K pad
+C12624,0,0,0,D22 PWR Green LED (KT-0603G): same K side as C2286
+C2288,0,0,0,D23 LINK Blue LED (KT-0603B): same K side as C2286
+C2998207,270,0,0,SOIC-14
+C84681,270,0,0,SOIC-16
+C38695,270,0,0,SOIC-8
+C347367,180,0,0,U8 SOT-223: JLC has pins right / pin 1 bottom, KiCad pins left / pin 1 top
+C15127,180,0,0,SOT-23
+C20526,180,0,0,SOT-23
+C2143,180,0,0,SOT-23
+C47546,180,0,0,SOT-23 BAT54S
+C8545,180,0,0,SOT-23 2N7002
+C23380830,180,0,0,SOT-23-5
+C31334,180,0,0,U2 TPS73733DCQR SOT-223-6: TI DCQ Pin1 Q3 (same as U8 LM317DCYR)
+C10493,180,0,0,Q7 SI2309CDS-T1-GE3 SOT-23 (same as AO3401A)
+C19077446,0,0,0,D13 BZT52C10S SOD-323: pad 1 = K in both
+C2687116,270,0,0,SOT-23-6 USBLC6
+C5246146,270,0,0,SOT-23-6 LMR51420
+C20627219,180,0,0,SOT-323
+C62892,180,0,0,SOT-363
+C701341,270,0,3.62,U6 ESP32-WROOM-32E: JLC centre is the pad centre

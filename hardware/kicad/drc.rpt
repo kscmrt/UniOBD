@@ -1,0 +1,26 @@
+** Drc report for obd_adapter.kicad_pcb **
+** Created on 2026-12-16T11:35:13 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: tahta kurulum kısıtlamaları ipek; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(158.3000 mm, 164.3000 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: tahta kurulum kısıtlamaları ipek; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(167.7000 mm, 164.3000 mm): Segment of J1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
